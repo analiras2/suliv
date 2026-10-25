@@ -9,7 +9,7 @@ import { InlineErrorNotice } from '@/components/molecules/inline-error-notice';
 import { SectionHeader } from '@/components/molecules/section-header';
 import { StateView } from '@/components/molecules/state-view';
 import { layout, semanticColors, spacing } from '@/design-system/tokens';
-import { STATE_COPY } from '@/lib/state-copy';
+import { getLoadErrorCopy, STATE_COPY } from '@/lib/state-copy';
 import { useFeedAnalytics } from '@/module/feed/viewModels/use-feed-analytics';
 import { useFeedViewModel } from '@/module/feed/viewModels/use-feed-view-model';
 import { useOfflineMode } from '@/module/splash/context/offline-mode-context';
@@ -29,6 +29,21 @@ export function HomeScreen() {
         <View style={styles.loading} testID="home-screen-loading">
           <ActivityIndicator color={semanticColors.brand} />
         </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (feed.loadError) {
+    const copy = getLoadErrorCopy(feed.loadError);
+    return (
+      <SafeAreaView style={styles.safeArea} edges={['top']}>
+        <StateView
+          illustrationIcon={copy.illustrationIcon}
+          title={copy.title}
+          description={copy.description}
+          primaryAction={{ label: copy.primaryActionLabel, onPress: feed.refetch }}
+          testID="state-view-feed-load-error"
+        />
       </SafeAreaView>
     );
   }

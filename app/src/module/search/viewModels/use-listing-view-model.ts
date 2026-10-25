@@ -34,6 +34,9 @@ export interface ListingViewModel {
   setFilter: <K extends keyof ListingFilters>(key: K, value: ListingFilters[K] | undefined) => void;
   results: RecipeSearchResult[];
   isLoading: boolean;
+  /** Set when the first page failed to load; null once data arrives or while loading. */
+  loadError: Error | null;
+  retry: () => void;
   isEmpty: boolean;
   hasMore: boolean;
   loadMore: () => void;
@@ -163,7 +166,9 @@ export function useListingViewModel(
     setFilter,
     results,
     isLoading: searchQuery.isLoading,
-    isEmpty: !searchQuery.isLoading && results.length === 0,
+    loadError: searchQuery.isError && results.length === 0 ? searchQuery.error : null,
+    retry: () => void searchQuery.refetch(),
+    isEmpty: !searchQuery.isLoading && !searchQuery.isError && results.length === 0,
     hasMore: searchQuery.hasNextPage ?? false,
     loadMore,
     openRecipe,

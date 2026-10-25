@@ -1,4 +1,4 @@
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useState } from 'react';
@@ -11,6 +11,7 @@ import { StateView } from '@/components/molecules/state-view';
 import { semanticColors } from '@/design-system/tokens';
 import { useSulivFonts } from '@/design-system/fonts';
 import { i18n } from '@/i18n';
+import { createQueryClient } from '@/lib/query-client';
 import { STATE_COPY } from '@/lib/state-copy';
 import { useSessionStore, type SessionStatus } from '@/module/auth/store/use-session-store';
 import type { UserProfile } from '@/module/auth/types';
@@ -23,7 +24,7 @@ import {
 
 SplashScreen.preventAutoHideAsync();
 
-const queryClient = new QueryClient();
+const queryClient = createQueryClient();
 
 const sulivTheme = {
   ...DefaultTheme,
