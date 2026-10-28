@@ -1,12 +1,24 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-003 Editing a seeded approved recipe re-enters moderation and drops out of discovery
+tags: [my-recipes, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # Assumes the RECIPE_AUTHOR_* test-project user owns a seeded, already
 # approved recipe ("Salada de quinoa da autora") with at least one step, per
 # the Prisma seed script.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${RECIPE_AUTHOR_ACCESS_TOKEN}&refresh_token=${RECIPE_AUTHOR_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - tapOn: Você
 - tapOn:
     id: settings-my-recipes

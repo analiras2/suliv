@@ -1,13 +1,25 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: mensageria E2E-002 Favoriting an uncached recipe while offline shows the connection message, which clears on reconnect
+tags: [favorites, offline]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # A recipe card whose detail was never opened has nothing cached, so favoriting it offline cannot run.
 # The user is told why instead of seeing the heart do nothing. Cached recipes keep toggling silently
 # (see saved-favorite-offline-reconnect-syncs.yaml). Depends on setAirplaneMode (Android only at
 # time of writing), like the other offline flows, and on the Prisma seed having run.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Selecionadas para você
 - setAirplaneMode: enabled
 - tapOn:

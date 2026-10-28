@@ -1,9 +1,16 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-003 Anonymous deep link opens the recipe fully rendered, no login redirect first
+tags: [recipe, online, smoke]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
 - assertVisible: até 15 min
 - assertNotVisible:

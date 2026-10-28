@@ -1,10 +1,26 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-002 Manual advance while a timer is active shows a confirm dialog; confirming cancels the timer and advances
+tags: [cook, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
 - tapOn: Começar a cozinhar
 - assertVisible: Amasse as bananas até formar um purê.

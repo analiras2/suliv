@@ -1,9 +1,21 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-003 Ver tudo from categories, top da semana, and selecionadas lands with title and results
+tags: [search, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible:
     id: categories-ver-tudo-button
 - tapOn:
@@ -16,6 +28,10 @@ name: E2E-003 Ver tudo from categories, top da semana, and selecionadas lands wi
 - launchApp:
     clearState: true
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible:
     id: top-of-week-ver-tudo-button
 - tapOn:
@@ -29,7 +45,15 @@ name: E2E-003 Ver tudo from categories, top da semana, and selecionadas lands wi
 - launchApp:
     clearState: true
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://ver-tudo?origin=selecionadas
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible:
     id: ver-tudo-title
 - assertVisible: Selecionadas para você

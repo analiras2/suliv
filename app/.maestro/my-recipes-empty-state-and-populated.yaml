@@ -1,11 +1,23 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-005 Empty Minhas Receitas shows a create CTA; populated correctly after creating and submitting
+tags: [my-recipes, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # Requires the dedicated RECIPE_AUTHOR_* token pair (a test-project user with
 # no authored recipes yet), same as my-recipes-offline-create-sync-submit.yaml.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${RECIPE_AUTHOR_ACCESS_TOKEN}&refresh_token=${RECIPE_AUTHOR_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - tapOn: Você
 - tapOn:
     id: settings-my-recipes

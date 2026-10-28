@@ -1,13 +1,24 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-002 OAuth return with missing name
+tags: [auth, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
 - openLink: suliv://login
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible:
     id: login-google-button
 # Provider consent is replaced by the same fixed callback shape Supabase returns.
 - openLink: suliv://login#access_token=${OAUTH_ACCESS_TOKEN}&refresh_token=${OAUTH_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible:
     id: complete-profile-name-input
 - tapOn:

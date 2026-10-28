@@ -1,11 +1,18 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: mensageria E2E-003 An expired magic link is visible on the login screen and recoverable by sending a new link
+tags: [auth, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # Opening a magic link Supabase already rejected arrives as an error in the URL fragment. It used
 # to fail silently; the login screen now explains it and keeps "Enviar link mágico" available.
 - launchApp:
     clearState: true
 - openLink: suliv://login#error=access_denied&error_code=otp_expired
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Esse link expirou. Peça um novo link mágico.
 - assertVisible:
     id: login-magic-link-button

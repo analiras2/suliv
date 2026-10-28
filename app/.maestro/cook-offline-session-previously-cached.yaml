@@ -1,13 +1,29 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-004 Offline guided-cooking session from a previously-cached recipe, events sync after reconnect
+tags: [cook, offline]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # Warm recipe-detail-cache by opening the recipe once online, then cook the
 # entire session offline. Depends on setAirplaneMode (Android only at time of
 # writing), consistent with splash-offline-launch-cached.yaml.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
 - setAirplaneMode: enabled
 - tapOn: Começar a cozinhar
