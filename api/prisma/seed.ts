@@ -6,6 +6,7 @@ import {
   RecipeCategory,
   TimeBucket,
 } from '@prisma/client';
+import { seedE2ePersonas } from './seed-e2e-personas';
 import { AllergenClassificationService } from '../src/allergen-classification/allergen-classification.service';
 // Single source of truth, shared with `npm run allergens:seed-catalog`.
 import {
@@ -1488,6 +1489,7 @@ async function main(): Promise<void> {
     await seedRecipeAllergenProjections(prisma, classifier);
     await seedComments(prisma);
     await seedEditorialBoost(prisma);
+    await seedE2ePersonas(prisma, process.env.TERMS_CURRENT_VERSION ?? '1.0.0');
   } finally {
     await prisma.$disconnect();
   }

@@ -1,0 +1,18 @@
+{
+  "supabaseUrl": "http://localhost:54431",
+  "personas": [
+    { "key": "PERSISTED", "id": "e2e00000-0000-4000-8000-000000000001", "username": "e2e.persisted", "onboarded": true },
+    { "key": "MAGIC_LINK", "id": "e2e00000-0000-4000-8000-000000000002", "username": "e2e.magic.link", "onboarded": true },
+    { "key": "OAUTH", "id": "e2e00000-0000-4000-8000-000000000003", "username": "e2e.oauth", "onboarded": true },
+    { "key": "SETTINGS", "id": "e2e00000-0000-4000-8000-000000000004", "username": "e2e.settings", "onboarded": true },
+    { "key": "THEME", "id": "e2e00000-0000-4000-8000-000000000005", "username": "e2e.theme", "onboarded": true },
+    { "key": "ONBOARDING", "id": "e2e00000-0000-4000-8000-000000000006", "username": "e2e.onboarding", "onboarded": false },
+    { "key": "RECIPE_AUTHOR", "id": "e2e00000-0000-4000-8000-000000000007", "username": "e2e.author", "onboarded": true },
+    { "key": "SIGN_OUT", "id": "e2e00000-0000-4000-8000-000000000008", "username": "e2e.sign.out", "onboarded": true },
+    { "key": "DELETE", "id": "e2e00000-0000-4000-8000-000000000009", "username": "e2e.delete", "onboarded": true },
+    { "key": "EMPTY_CATALOG", "id": "e2e00000-0000-4000-8000-000000000010", "username": "e2e.empty.catalog", "onboarded": true },
+    { "key": "EXISTING_USER", "id": "00000000-0000-4000-8000-0000000e1157", "email": "existing-user@example.com", "username": "existing_user", "onboarded": true, "noToken": true },
+    { "key": "FAN_ONE", "id": "e2e00000-0000-4000-8000-000000000012", "username": "e2e.fan.one", "onboarded": true, "noToken": true },
+    { "key": "FAN_TWO", "id": "e2e00000-0000-4000-8000-000000000013", "username": "e2e.fan.two", "onboarded": true, "noToken": true }
+  ]
+}
