@@ -22,13 +22,78 @@ tags: [comments, online]
     point: "67%,55%"
     optional: true
 - assertVisible: Panqueca de banana vegana
-- assertVisible: Sem avaliações
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: UP
+    timeout: 8000
+    optional: true
+- assertVisible: Nenhuma avaliação ainda
+- scrollUntilVisible:
+    element:
+      id: "rating-star-4"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-4
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - inputText: Adorei essa receita!
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Adorei essa receita!"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Adorei essa receita!"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Adorei essa receita!
+- scrollUntilVisible:
+    element:
+      text: "4.0 · 1"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "4.0 · 1"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: "4.0 · 1"

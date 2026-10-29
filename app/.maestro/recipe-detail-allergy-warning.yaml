@@ -27,6 +27,11 @@ tags: [recipe, online]
 - tapOn:
     id: listing-result-card-0
 - assertVisible: Omelete de espinafre
+- scrollUntilVisible:
+    element:
+      id: "allergy-warning-banner"
+    direction: DOWN
+    timeout: 20000
 - assertVisible:
     id: allergy-warning-banner
 - assertVisible: Leite

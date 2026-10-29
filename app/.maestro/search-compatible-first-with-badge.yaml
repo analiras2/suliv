@@ -25,4 +25,5 @@ tags: [search, online]
 - assertVisible:
     id: listing-result-card-0
 - assertVisible: Omelete de espinafre
-- assertVisible: Contém restrição
+- assertVisible:
+    id: "recipe-card-conflict-badge-.*"

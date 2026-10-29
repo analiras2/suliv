@@ -4,7 +4,7 @@ tags: [my-recipes, online]
 ---
 # iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
 - clearKeychain
-# Assumes the RECIPE_AUTHOR_* test-project user owns a seeded, approved
+# Assumes the SEEDED_AUTHOR_* test-project user owns a seeded, approved
 # recipe ("Torta salgada da autora") favorited by 2 other seeded users, per
 # the Prisma seed script.
 - launchApp:
@@ -14,7 +14,7 @@ tags: [my-recipes, online]
     visible:
       id: login-email-input
     timeout: 30000
-- openLink: suliv://login#access_token=${RECIPE_AUTHOR_ACCESS_TOKEN}&refresh_token=${RECIPE_AUTHOR_REFRESH_TOKEN}
+- openLink: suliv://login#access_token=${SEEDED_AUTHOR_ACCESS_TOKEN}&refresh_token=${SEEDED_AUTHOR_REFRESH_TOKEN}
 # iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
 - tapOn:
     point: "67%,55%"
@@ -22,7 +22,7 @@ tags: [my-recipes, online]
 - tapOn: Você
 - tapOn:
     id: settings-my-recipes
-- assertVisible: Torta salgada da autora
+- assertVisible: "Torta salgada da autora.*"
 - tapOn: Excluir Torta salgada da autora
 - assertVisible:
     id: delete-recipe-favorites-impact

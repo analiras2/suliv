@@ -21,22 +21,111 @@ tags: [comments, online]
 - tapOn:
     point: "67%,55%"
     optional: true
+- scrollUntilVisible:
+    element:
+      id: "rating-star-4"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-4
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - inputText: Vou deletar essa avaliação
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Vou deletar essa avaliação"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Vou deletar essa avaliação"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Vou deletar essa avaliação
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible:
     id: comment-composer-delete
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-delete
 - assertVisible: Excluir avaliação?
 - tapOn: Excluir
 - assertNotVisible: Vou deletar essa avaliação
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Nenhuma avaliação ainda
+- scrollUntilVisible:
+    element:
+      text: "Publicar"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Publicar"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Publicar
 - assertNotVisible:
     id: comment-composer-delete

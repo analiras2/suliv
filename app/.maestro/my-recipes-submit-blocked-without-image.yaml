@@ -20,7 +20,7 @@ tags: [my-recipes, online]
 - tapOn:
     id: settings-my-recipes
 - tapOn:
-    id: my-recipes-new-button
+    id: "my-recipes-new-button|state-view-primary-action"
 - tapOn:
     id: recipe-form-title
 - inputText: Bolo sem foto

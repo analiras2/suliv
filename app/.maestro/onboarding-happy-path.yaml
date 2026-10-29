@@ -38,6 +38,7 @@ tags: [onboarding, online]
 - inputText: quinoa em pó
 - tapOn:
     id: onboarding-allergy-add-new-term
+- hideKeyboard
 - tapOn:
     id: onboarding-continue-button
 - assertVisible:

@@ -8,6 +8,11 @@ tags: [auth, online]
 # to fail silently; the login screen now explains it and keeps "Enviar link mágico" available.
 - launchApp:
     clearState: true
+# The link is dropped if it arrives before the app's link listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#error=access_denied&error_code=otp_expired
 # iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
 - tapOn:

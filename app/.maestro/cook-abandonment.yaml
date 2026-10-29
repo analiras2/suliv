@@ -24,6 +24,11 @@ tags: [cook, online]
     point: "67%,55%"
     optional: true
 - assertVisible: Panqueca de banana vegana
+- scrollUntilVisible:
+    element:
+      text: "Começar a cozinhar"
+    direction: DOWN
+    timeout: 20000
 - tapOn: Começar a cozinhar
 - assertVisible: Amasse as bananas até formar um purê.
 - tapOn:

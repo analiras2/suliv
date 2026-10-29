@@ -8,6 +8,7 @@ interface Persona {
   email?: string;
   username: string;
   onboarded: boolean;
+  nameless?: boolean;
 }
 
 const PERSONAS_FILE = join(__dirname, 'e2e-personas.json');
@@ -83,17 +84,32 @@ export async function seedE2ePersonas(prisma: PrismaClient, termsVersion: string
       : {};
     await prisma.user.upsert({
       where: { id: persona.id },
-      update: { status: 'active', ...profile },
+      // Update resets everything a flow can change, so the seed doubles as the per-flow reset.
+      update: {
+        status: 'active',
+        email: persona.email ?? `${persona.username}@e2e.local`,
+        username: persona.username,
+        name: persona.nameless ? null : persona.username,
+        usernameUpdatedAt: null,
+        avatarUrl: null,
+        dietPreference: null,
+        cookingLevel: null,
+        cookingFrequency: null,
+        onboardingCompletedAt: null,
+        termsVersionAccepted: null,
+        termsAcceptedAt: null,
+        ...profile,
+      },
       create: {
         id: persona.id,
         email: persona.email ?? `${persona.username}@e2e.local`,
         username: persona.username,
-        name: persona.username,
+        name: persona.nameless ? null : persona.username,
         ...profile,
       },
     });
   }
-  const authorId = personas.find((persona) => persona.key === 'RECIPE_AUTHOR')?.id;
+  const authorId = personas.find((persona) => persona.key === 'SEEDED_AUTHOR')?.id;
   const fanIds = personas.filter((persona) => persona.key.startsWith('FAN_')).map((persona) => persona.id);
   if (authorId) await seedAuthorRecipes(prisma, authorId, fanIds);
 }

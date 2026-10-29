@@ -6,6 +6,11 @@ tags: [recipe, online]
 - clearKeychain
 - launchApp:
     clearState: true
+# The link is dropped if it arrives before the app's link listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://recipe/receita-que-nao-existe-em-nenhum-lugar
 # iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
 - tapOn:

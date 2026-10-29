@@ -25,6 +25,7 @@ tags: [search, online]
 - assertVisible:
     id: state-view-search_no_results
 - assertVisible: Nenhum resultado encontrado
+- hideKeyboard
 - tapOn:
     id: state-view-primary-action
 - assertVisible:

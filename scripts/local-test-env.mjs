@@ -103,6 +103,12 @@ const actions = {
     command: binary('api', 'prisma'),
     args: ['db', 'seed'],
   },
+  'api:seed-e2e': {
+    envFile: 'api/.env.test.local',
+    project: 'api',
+    command: binary('api', 'ts-node'),
+    args: ['prisma/seed-e2e-only.ts'],
+  },
   'api:integration': {
     envFile: 'api/.env.test.local',
     project: 'api',

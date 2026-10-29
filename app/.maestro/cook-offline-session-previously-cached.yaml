@@ -26,6 +26,11 @@ tags: [cook, offline]
     optional: true
 - assertVisible: Panqueca de banana vegana
 - setAirplaneMode: enabled
+- scrollUntilVisible:
+    element:
+      text: "Começar a cozinhar"
+    direction: DOWN
+    timeout: 20000
 - tapOn: Começar a cozinhar
 - assertVisible: Amasse as bananas até formar um purê.
 - assertNotVisible:

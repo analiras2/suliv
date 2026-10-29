@@ -4,7 +4,7 @@ tags: [my-recipes, online]
 ---
 # iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
 - clearKeychain
-# Assumes the RECIPE_AUTHOR_* test-project user owns a seeded, already
+# Assumes the SEEDED_AUTHOR_* test-project user owns a seeded, already
 # approved recipe ("Salada de quinoa da autora") with at least one step, per
 # the Prisma seed script.
 - launchApp:
@@ -14,7 +14,7 @@ tags: [my-recipes, online]
     visible:
       id: login-email-input
     timeout: 30000
-- openLink: suliv://login#access_token=${RECIPE_AUTHOR_ACCESS_TOKEN}&refresh_token=${RECIPE_AUTHOR_REFRESH_TOKEN}
+- openLink: suliv://login#access_token=${SEEDED_AUTHOR_ACCESS_TOKEN}&refresh_token=${SEEDED_AUTHOR_REFRESH_TOKEN}
 # iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
 - tapOn:
     point: "67%,55%"
@@ -23,7 +23,7 @@ tags: [my-recipes, online]
 - tapOn:
     id: settings-my-recipes
 - assertVisible: Aprovadas
-- tapOn: Salada de quinoa da autora
+- tapOn: "Salada de quinoa da autora.*"
 - assertVisible:
     id: recipe-form-remoderation-notice
 - tapOn:
@@ -37,7 +37,7 @@ tags: [my-recipes, online]
 - tapOn:
     id: settings-my-recipes
 - assertVisible: Em análise
-- assertVisible: Salada de quinoa da autora
+- assertVisible: "Salada de quinoa da autora.*"
 # No longer discoverable via search/feed until re-approved — verified via a
 # test-only check against seeded backend state (GET /recipes/search, GET
 # /feed), not a user-visible assertion, per the TechSpec's E2E coverage note.

@@ -22,6 +22,11 @@ tags: [cook, online]
 - tapOn:
     point: "67%,55%"
     optional: true
+- scrollUntilVisible:
+    element:
+      text: "Começar a cozinhar"
+    direction: DOWN
+    timeout: 20000
 - tapOn: Começar a cozinhar
 - assertVisible: Amasse as bananas até formar um purê.
 - tapOn:
@@ -34,6 +39,11 @@ tags: [cook, online]
     id: cook-advance-button
 - assertVisible:
     id: finalization-panel
+- scrollUntilVisible:
+    element:
+      id: "rating-star-4"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-4
 - openLink: suliv://r/panqueca-de-banana-vegana

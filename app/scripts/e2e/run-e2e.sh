@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the Maestro E2E suite by profile.
+# Runs the Maestro E2E suite by profile (one flow at a time, DB reset before each).
 #
 #   scripts/e2e/run-e2e.sh smoke      fast gate (~minutes): login, session, feed, tabs, settings
 #   scripts/e2e/run-e2e.sh online     every flow that needs no airplane mode, minus destructive/slow
@@ -18,7 +18,7 @@ PROFILE="${1:-smoke}"
 RESULTS_DIR="e2e-results"
 ENV_FILE=".maestro/.env.e2e"
 
-REQUIRED_PREFIXES=(PERSISTED MAGIC_LINK OAUTH SETTINGS THEME ONBOARDING EMPTY_CATALOG RECIPE_AUTHOR SIGN_OUT DELETE)
+REQUIRED_PREFIXES=(PERSISTED MAGIC_LINK OAUTH SETTINGS THEME ONBOARDING EMPTY_CATALOG RECIPE_AUTHOR SEEDED_AUTHOR SIGN_OUT DELETE)
 
 if [[ -f "$ENV_FILE" ]]; then
   set -a
@@ -56,11 +56,29 @@ for prefix in "${REQUIRED_PREFIXES[@]}"; do
   done
 done
 
+has_tag() { grep -m1 '^tags:' "$1" | grep -qE "[\[ ,]$2[],]"; }
+
+# Runs the flows with tag $2 (minus those tagged with any of the comma-separated $3), one at a
+# time, resetting the database to the seeded baseline before each so flows cannot leak data.
 run_tags() {
-  local label="$1" include="$2" exclude="${3:-}"
-  local args=(test "${MAESTRO_ENV_ARGS[@]}" .maestro/ --format junit --output "$RESULTS_DIR/$label.xml" --include-tags "$include")
-  [[ -n "$exclude" ]] && args+=(--exclude-tags "$exclude")
-  maestro "${args[@]}"
+  local label="$1" include="$2" exclude="${3:-}" failed=0 total=0 flow skip tag
+  mkdir -p "$RESULTS_DIR/$label"
+  for flow in .maestro/*.yaml; do
+    has_tag "$flow" "$include" || continue
+    skip=0
+    for tag in ${exclude//,/ }; do has_tag "$flow" "$tag" && skip=1; done
+    ((skip)) && continue
+    total=$((total + 1))
+    bash scripts/e2e/reset-state.sh
+    if maestro test "${MAESTRO_ENV_ARGS[@]}" --format junit --output "$RESULTS_DIR/$label/$(basename "$flow" .yaml).xml" "$flow" >"$RESULTS_DIR/$label/$(basename "$flow" .yaml).log" 2>&1; then
+      echo "[Passed] $(basename "$flow" .yaml)"
+    else
+      echo "[Failed] $(basename "$flow" .yaml) ($(grep -m1 -E 'Assertion is false|Element not found|No visible element|FAILED' "$RESULTS_DIR/$label/$(basename "$flow" .yaml).log" | cut -c1-120))"
+      failed=$((failed + 1))
+    fi
+  done
+  echo "$((total - failed))/$total Flows Passed"
+  ((failed == 0))
 }
 
 case "$PROFILE" in

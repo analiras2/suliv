@@ -27,6 +27,11 @@ tags: [favorites, offline]
 - tapOn:
     id: recipe-detail-favorite-button
 - setAirplaneMode: enabled
+- scrollUntilVisible:
+    element:
+      text: "Começar a cozinhar"
+    direction: DOWN
+    timeout: 20000
 - tapOn: Começar a cozinhar
 - assertVisible:
     id: cook-unavailable-state

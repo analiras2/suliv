@@ -21,23 +21,129 @@ tags: [comments, online]
 - tapOn:
     point: "67%,55%"
     optional: true
+- scrollUntilVisible:
+    element:
+      id: "rating-star-3"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-3
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - inputText: Boa receita
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Boa receita"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Boa receita"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Boa receita
+- scrollUntilVisible:
+    element:
+      text: "Salvar alterações"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Salvar alterações"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Salvar alterações
+- scrollUntilVisible:
+    element:
+      id: "rating-star-5"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-5
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - eraseText
 - inputText: Excelente, refiz várias vezes
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Excelente, refiz várias vezes"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Excelente, refiz várias vezes"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Excelente, refiz várias vezes
 - assertNotVisible: Boa receita
+- scrollUntilVisible:
+    element:
+      text: "5.0 · 1"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "5.0 · 1"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: "5.0 · 1"
