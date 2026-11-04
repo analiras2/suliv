@@ -31,6 +31,6 @@ tags: [favorites, online]
 - assertVisible: Panqueca de banana vegana
 - tapOn:
     id: recipe-detail-favorite-button
-- back
+- tapOn: Voltar
 - tapOn: Salvos
 - assertVisible: Panqueca de banana vegana

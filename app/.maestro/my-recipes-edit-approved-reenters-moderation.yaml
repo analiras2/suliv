@@ -26,10 +26,24 @@ tags: [my-recipes, online]
 - tapOn: "Salada de quinoa da autora.*"
 - assertVisible:
     id: recipe-form-remoderation-notice
+# The step field ends up under the home indicator, so scroll by gesture instead of waiting for 100% visibility.
+- repeat:
+    times: 3
+    commands:
+      - swipe:
+          start: 50%,80%
+          end: 50%,35%
 - tapOn:
     id: step-description-0
 - eraseText
 - inputText: Misture a quinoa cozida com os legumes picados e o tempero.
+- runFlow: subflows/scroll-form-down.yaml
+- repeat:
+    times: 3
+    commands:
+      - swipe:
+          start: 50%,80%
+          end: 50%,35%
 - tapOn:
     id: recipe-form-submit
 - assertVisible: Suas criações

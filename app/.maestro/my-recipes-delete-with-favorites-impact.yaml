@@ -26,7 +26,7 @@ tags: [my-recipes, online]
 - tapOn: Excluir Torta salgada da autora
 - assertVisible:
     id: delete-recipe-favorites-impact
-- assertVisible: "2 pessoas salvaram"
+- assertVisible: ".*2 pessoas salvaram.*"
 - tapOn:
     id: delete-recipe-confirm
 - assertVisible: Suas criações

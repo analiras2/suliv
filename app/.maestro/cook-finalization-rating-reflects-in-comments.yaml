@@ -53,4 +53,9 @@ tags: [cook, online]
     optional: true
 - assertVisible: Panqueca de banana vegana
 - assertVisible: "4.0 · 1"
+- scrollUntilVisible:
+    element:
+      text: "Salvar alterações"
+    direction: DOWN
+    timeout: 20000
 - assertVisible: Salvar alterações

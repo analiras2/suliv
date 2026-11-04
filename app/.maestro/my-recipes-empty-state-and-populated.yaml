@@ -37,6 +37,7 @@ tags: [my-recipes, online]
 - tapOn:
     id: recipe-form-servings
 - inputText: "4"
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: ingredient-add
 - tapOn:
@@ -45,15 +46,18 @@ tags: [my-recipes, online]
 - tapOn:
     id: ingredient-quantity-0
 - inputText: "1"
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Cozinhe a abóbora e bata no liquidificador.
+- runFlow: subflows/scroll-form-up.yaml
 - tapOn:
     id: recipe-form-pick-image
 # Assumes the test device/simulator's photo library has at least one fixture
 # image available to pick.
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: recipe-form-submit
 - assertVisible: Suas criações

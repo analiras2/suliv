@@ -29,6 +29,15 @@ tags: [auth, online]
 - tapOn:
     id: complete-profile-name-input
 - inputText: Ana Maestro
+# hideKeyboard cannot dismiss this input and the first tap only closes the keyboard, so tap again
+# if the button is still there.
 - tapOn:
     id: complete-profile-submit-button
+- runFlow:
+    when:
+      visible:
+        id: complete-profile-submit-button
+    commands:
+      - tapOn:
+          id: complete-profile-submit-button
 - assertVisible: Início

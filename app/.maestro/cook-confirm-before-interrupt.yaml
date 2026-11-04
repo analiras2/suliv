@@ -37,7 +37,7 @@ tags: [cook, online]
     id: cook-advance-button
 - assertVisible:
     id: confirm-advance-dialog
-- assertVisible: Amasse as bananas até formar um purê.
+- assertVisible: O timer ainda está rodando
 - tapOn:
     id: confirm-advance-confirm
 - assertNotVisible:

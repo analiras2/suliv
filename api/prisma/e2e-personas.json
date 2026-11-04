@@ -8,6 +8,7 @@
     { "key": "THEME", "id": "e2e00000-0000-4000-8000-000000000005", "username": "e2e.theme", "onboarded": true },
     { "key": "ONBOARDING", "id": "e2e00000-0000-4000-8000-000000000006", "username": "e2e.onboarding", "onboarded": false },
     { "key": "RECIPE_AUTHOR", "id": "e2e00000-0000-4000-8000-000000000007", "username": "e2e.author", "onboarded": true },
+    { "key": "ALLERGIC", "id": "e2e00000-0000-4000-8000-000000000015", "username": "e2e.allergic", "onboarded": true, "allergens": ["Leite"] },
     { "key": "SEEDED_AUTHOR", "id": "e2e00000-0000-4000-8000-000000000014", "username": "e2e.seeded.author", "onboarded": true },
     { "key": "SIGN_OUT", "id": "e2e00000-0000-4000-8000-000000000008", "username": "e2e.sign.out", "onboarded": true },
     { "key": "DELETE", "id": "e2e00000-0000-4000-8000-000000000009", "username": "e2e.delete", "onboarded": true },

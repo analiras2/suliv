@@ -25,13 +25,13 @@ tags: [search, online]
 - assertVisible:
     id: listing-result-card-0
 
+# The Keychain keeps the session across launches, so no login link (and no blind tap) is needed.
 - launchApp:
     clearState: true
-- openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
-# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
-- tapOn:
-    point: "67%,55%"
-    optional: true
+- extendedWaitUntil:
+    visible:
+      id: top-of-week-ver-tudo-button
+    timeout: 30000
 - assertVisible:
     id: top-of-week-ver-tudo-button
 - tapOn:
@@ -42,18 +42,23 @@ tags: [search, online]
 - assertVisible:
     id: listing-result-card-0
 
+# The Keychain keeps the session across launches, so no login link (and no blind tap) is needed.
 - launchApp:
     clearState: true
-- openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
-# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
-- tapOn:
-    point: "67%,55%"
-    optional: true
+- extendedWaitUntil:
+    visible:
+      id: top-of-week-ver-tudo-button
+    timeout: 30000
 - openLink: suliv://ver-tudo?origin=selecionadas
-# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
-- tapOn:
-    point: "67%,55%"
-    optional: true
+# Tap the "Open in suliv?" alert only if the screen has not already changed.
+- runFlow:
+    when:
+      notVisible:
+        id: ver-tudo-title
+    commands:
+      - tapOn:
+          point: "67%,55%"
+          optional: true
 - assertVisible:
     id: ver-tudo-title
 - assertVisible: Selecionadas para você

@@ -15,9 +15,14 @@ tags: [auth, online]
     timeout: 30000
 - openLink: suliv://login#error=access_denied&error_code=otp_expired
 # iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
-- tapOn:
-    point: "67%,55%"
-    optional: true
+# The alert does not always appear; a blind tap would hit "Enviar link mágico" when it does not.
+- runFlow:
+    when:
+      notVisible: "Esse link expirou.*"
+    commands:
+      - tapOn:
+          point: "67%,55%"
+          optional: true
 - assertVisible: Esse link expirou. Peça um novo link mágico.
 - assertVisible:
     id: login-magic-link-button

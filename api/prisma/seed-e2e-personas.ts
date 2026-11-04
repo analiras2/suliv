@@ -9,6 +9,7 @@ interface Persona {
   username: string;
   onboarded: boolean;
   nameless?: boolean;
+  allergens?: string[];
 }
 
 const PERSONAS_FILE = join(__dirname, 'e2e-personas.json');
@@ -108,6 +109,16 @@ export async function seedE2ePersonas(prisma: PrismaClient, termsVersion: string
         ...profile,
       },
     });
+  }
+  for (const persona of personas) {
+    for (const allergenName of persona.allergens ?? []) {
+      const allergen = await prisma.allergen.findUniqueOrThrow({ where: { name: allergenName } });
+      await prisma.userAllergy.upsert({
+        where: { userId_allergenId: { userId: persona.id, allergenId: allergen.id } },
+        update: {},
+        create: { userId: persona.id, allergenId: allergen.id },
+      });
+    }
   }
   const authorId = personas.find((persona) => persona.key === 'SEEDED_AUTHOR')?.id;
   const fanIds = personas.filter((persona) => persona.key.startsWith('FAN_')).map((persona) => persona.id);

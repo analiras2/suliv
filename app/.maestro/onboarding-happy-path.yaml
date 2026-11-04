@@ -38,11 +38,20 @@ tags: [onboarding, online]
 - inputText: quinoa em pó
 - tapOn:
     id: onboarding-allergy-add-new-term
-- hideKeyboard
+- hideKeyboard:
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "onboarding-continue-button"
+    direction: DOWN
+    timeout: 20000
+    optional: true
 - tapOn:
     id: onboarding-continue-button
-- assertVisible:
-    id: onboarding-level-option-iniciante
+- extendedWaitUntil:
+    visible:
+      id: onboarding-level-option-iniciante
+    timeout: 10000
 - tapOn:
     id: onboarding-level-option-iniciante
 - tapOn:

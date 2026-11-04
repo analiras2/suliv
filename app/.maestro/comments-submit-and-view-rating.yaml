@@ -57,6 +57,7 @@ tags: [comments, online]
 - tapOn:
     id: comment-composer-text
 - inputText: Adorei essa receita!
+- hideKeyboard
 - scrollUntilVisible:
     element:
       id: "comment-composer-submit"

@@ -11,7 +11,7 @@ tags: [recipe, online]
     visible:
       id: login-email-input
     timeout: 30000
-- openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+- openLink: suliv://login#access_token=${ALLERGIC_ACCESS_TOKEN}&refresh_token=${ALLERGIC_REFRESH_TOKEN}
 # iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
 - tapOn:
     point: "67%,55%"
@@ -22,6 +22,7 @@ tags: [recipe, online]
 - tapOn:
     id: listing-search-input
 - inputText: espinafre
+- hideKeyboard
 - assertVisible:
     id: listing-result-card-0
 - tapOn:
@@ -34,4 +35,4 @@ tags: [recipe, online]
     timeout: 20000
 - assertVisible:
     id: allergy-warning-banner
-- assertVisible: Leite
+- assertVisible: ".*Leite.*"

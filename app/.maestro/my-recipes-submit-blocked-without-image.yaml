@@ -27,26 +27,31 @@ tags: [my-recipes, online]
 - tapOn:
     id: recipe-form-description
 - inputText: Testando o gate de envio sem imagem.
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: ingredient-add
 - tapOn:
     id: ingredient-name-0
 - inputText: Farinha de trigo
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Misture tudo e asse por 40 minutos.
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: recipe-form-submit
 - assertVisible:
     id: recipe-form-missing-image-error
 # No POST /recipes/:id/submit call is made — verified via a test-only check
 # against the test backend's request log, not a user-visible assertion.
+- runFlow: subflows/scroll-form-up.yaml
 - tapOn:
     id: recipe-form-pick-image
 # Assumes the test device/simulator's photo library has at least one fixture
 # image available to pick.
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: recipe-form-submit
 - assertVisible: Suas criações

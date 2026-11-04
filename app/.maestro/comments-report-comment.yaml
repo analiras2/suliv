@@ -36,18 +36,18 @@ tags: [comments, online]
 - assertVisible: Muito bom, fácil de fazer!
 - scrollUntilVisible:
     element:
-      id: "comment-report-button-00000000-0000-0000-0000-000000000002"
+      id: "comment-report-button-00000000-0000-4000-8000-000000000002"
     direction: DOWN
     timeout: 8000
     optional: true
 - scrollUntilVisible:
     element:
-      id: "comment-report-button-00000000-0000-0000-0000-000000000002"
+      id: "comment-report-button-00000000-0000-4000-8000-000000000002"
     direction: UP
     timeout: 8000
     optional: true
 - tapOn:
-    id: comment-report-button-00000000-0000-0000-0000-000000000002
+    id: comment-report-button-00000000-0000-4000-8000-000000000002
 - assertVisible: Por que você está denunciando este comentário?
 - tapOn:
     id: report-reason-spam

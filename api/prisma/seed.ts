@@ -26,7 +26,7 @@ const CATEGORIES: { key: RecipeCategory; label: string }[] = [
 // Fixed fixture consumed by the comentarios-avaliacoes Maestro suite (E2E-004):
 // a comment from another (non-logged-in) seeded author, so "denunciar comentário"
 // can be exercised against a stable, non-own comment without a second auth session.
-const SEEDED_COMMENT_ID = '00000000-0000-0000-0000-000000000002';
+const SEEDED_COMMENT_ID = '00000000-0000-4000-8000-000000000002';
 const SEEDED_COMMENT_AUTHOR_ID = 'seed-other-user';
 const SEEDED_COMMENT = {
   recipeSlug: 'omelete-de-espinafre',
