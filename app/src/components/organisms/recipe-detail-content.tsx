@@ -33,6 +33,7 @@ export function RecipeDetailContent({ detail }: RecipeDetailContentProps) {
       ref={scrollRef}
       style={styles.screen}
       contentContainerStyle={styles.content}
+      keyboardShouldPersistTaps="handled"
       scrollEventThrottle={16}>
       <RecipeDetailHero
         coverImageUrl={recipe.coverImageUrl}

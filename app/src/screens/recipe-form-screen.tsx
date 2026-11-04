@@ -43,7 +43,7 @@ function RecipeFormBody({ existing }: { existing?: RecipeFormExisting }) {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Overline>{form.isApprovedEdit ? 'editar receita' : 'nova receita'}</Overline>
         <Text style={styles.title}>{form.isApprovedEdit ? 'Editar receita' : 'Conte sua receita'}</Text>
         {form.isApprovedEdit ? (

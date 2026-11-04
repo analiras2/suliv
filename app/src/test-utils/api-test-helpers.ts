@@ -25,6 +25,19 @@ export function jsonResponse(body: unknown, status = 200): Response {
     ok: status >= 200 && status < 300,
     status,
     json: async () => body,
+    text: async () => JSON.stringify(body),
+  } as unknown as Response;
+}
+
+/** A successful response with no body, as Nest sends when a handler returns null. */
+export function emptyResponse(status = 200): Response {
+  return {
+    ok: true,
+    status,
+    json: async () => {
+      throw new SyntaxError('Unexpected end of JSON input');
+    },
+    text: async () => '',
   } as unknown as Response;
 }
 

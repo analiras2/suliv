@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 
+import { createUuid } from '@/lib/create-uuid';
 import { offlineCache } from '@/lib/offline-cache';
 import { draftsSyncService } from '@/module/recipe-authoring/services/drafts-sync-service';
 import type { DraftIngredient, DraftStep, RecipeDraft } from '@/module/recipe-authoring/types';
@@ -51,7 +52,7 @@ export const useRecipeDraftsStore = create<RecipeDraftsStore>((set, get) => ({
   createDraft: () => {
     const now = new Date().toISOString();
     const draft: RecipeDraft = {
-      id: crypto.randomUUID(),
+      id: createUuid(),
       title: '',
       description: '',
       categoryId: null,
