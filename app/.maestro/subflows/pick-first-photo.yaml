@@ -1,0 +1,28 @@
+appId: ${APP_ID}
+---
+# The iOS photo picker is a system sheet outside the app hierarchy: wait for it, then tap the
+# first thumbnail by position.
+- extendedWaitUntil:
+    visible: "Photos"
+    timeout: 10000
+- waitForAnimationToEnd:
+    timeout: 2000
+- tapOn:
+    point: "17%,22%"
+# The sheet can swallow the first tap while its thumbnails are still loading.
+- runFlow:
+    when:
+      notVisible: "Choose"
+    commands:
+      - tapOn:
+          point: "17%,22%"
+# The crop step ("Choose Photo") follows the selection.
+- extendedWaitUntil:
+    visible: "Choose"
+    timeout: 10000
+- tapOn: "Choose"
+- extendedWaitUntil:
+    visible:
+      id: recipe-form-submit
+    timeout: 10000
+    optional: true

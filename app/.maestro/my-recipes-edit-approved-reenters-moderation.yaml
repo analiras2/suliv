@@ -37,19 +37,13 @@ tags: [my-recipes, online]
     id: step-description-0
 - eraseText
 - inputText: Misture a quinoa cozida com os legumes picados e o tempero.
-- runFlow: subflows/scroll-form-down.yaml
-- repeat:
-    times: 3
-    commands:
-      - swipe:
-          start: 50%,80%
-          end: 50%,35%
+- hideKeyboard:
+    optional: true
+- runFlow: subflows/scroll-form-bottom.yaml
 - tapOn:
     id: recipe-form-submit
+# Saving returns to the list, which already shows the recipe back in review.
 - assertVisible: Suas criações
-- tapOn: Você
-- tapOn:
-    id: settings-my-recipes
 - assertVisible: Em análise
 - assertVisible: "Salada de quinoa da autora.*"
 # No longer discoverable via search/feed until re-approved — verified via a

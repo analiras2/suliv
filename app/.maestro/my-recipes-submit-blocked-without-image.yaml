@@ -24,21 +24,34 @@ tags: [my-recipes, online]
 - tapOn:
     id: recipe-form-title
 - inputText: Bolo sem foto
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-description
 - inputText: Testando o gate de envio sem imagem.
+- runFlow: subflows/dismiss-keyboard.yaml
+- tapOn:
+    id: recipe-form-prep-time
+- inputText: "30"
+- runFlow: subflows/dismiss-keyboard.yaml
+- tapOn:
+    id: recipe-form-servings
+- inputText: "4"
+- runFlow: subflows/dismiss-keyboard.yaml
+- runFlow: subflows/fill-recipe-classification.yaml
 - runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: ingredient-add
 - tapOn:
     id: ingredient-name-0
 - inputText: Farinha de trigo
+- runFlow: subflows/dismiss-keyboard.yaml
 - runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Misture tudo e asse por 40 minutos.
+- runFlow: subflows/dismiss-keyboard.yaml
 - runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: recipe-form-submit
@@ -49,9 +62,10 @@ tags: [my-recipes, online]
 - runFlow: subflows/scroll-form-up.yaml
 - tapOn:
     id: recipe-form-pick-image
+- runFlow: subflows/pick-first-photo.yaml
 # Assumes the test device/simulator's photo library has at least one fixture
 # image available to pick.
-- runFlow: subflows/scroll-form-down.yaml
+- runFlow: subflows/scroll-form-bottom.yaml
 - tapOn:
     id: recipe-form-submit
 - assertVisible: Suas criações

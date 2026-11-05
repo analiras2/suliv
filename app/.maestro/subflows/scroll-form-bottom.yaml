@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+# Scrolls the recipe form to its end, where the submit button lives; used after the picker or a
+# scroll-up has put the form back at the top. Swipes start above the keyboard's top edge, because
+# hideKeyboard cannot dismiss the numeric pad and gestures over the keyboard do not scroll.
+- hideKeyboard:
+    optional: true
+- repeat:
+    times: 8
+    commands:
+      - swipe:
+          start: 50%,60%
+          end: 50%,15%

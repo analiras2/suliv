@@ -92,6 +92,8 @@ async function readJson(request) {
   return raw ? JSON.parse(raw) : {};
 }
 
+const STUB_UPLOADED_IMAGE_URL = 'https://images.unsplash.com/photo-1490645935967-10de6ba17061';
+
 function reply(response, status, body) {
   response.writeHead(status, { 'Content-Type': 'application/json' });
   response.end(body === undefined ? undefined : JSON.stringify(body));
@@ -120,6 +122,12 @@ async function handle(request, response) {
     if (!persona) return reply(response, 404, { error: `unknown persona ${key}` });
     deletedUserIds.delete(persona.id);
     return reply(response, 200, buildSession(persona));
+  }
+  // Stands in for Cloudinary's upload endpoint (EXPO_PUBLIC_CLOUDINARY_URL points the app here).
+  if (request.method === 'POST' && /^\/v1_1\/[^/]+\/image\/upload$/.test(url.pathname)) {
+    request.resume();
+    await new Promise((resolve) => request.on('end', resolve));
+    return reply(response, 200, { secure_url: STUB_UPLOADED_IMAGE_URL });
   }
   const deleteMatch = url.pathname.match(/^\/auth\/v1\/admin\/users\/([^/]+)$/);
   if (request.method === 'DELETE' && deleteMatch) {

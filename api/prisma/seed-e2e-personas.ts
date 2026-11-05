@@ -20,6 +20,7 @@ const AUTHOR_RECIPES = [
 const AUTHOR_RECIPE_SERVINGS = 2;
 const AUTHOR_RECIPE_PREP_MINUTES = 20;
 const AUTHOR_STEP_DESCRIPTION = 'Misture tudo e sirva.';
+const AUTHOR_RECIPE_COVER_URL = 'https://images.unsplash.com/photo-1490645935967-10de6ba17061';
 
 export function loadPersonas(): Persona[] {
   const parsed = JSON.parse(readFileSync(PERSONAS_FILE, 'utf8')) as { personas: Persona[] };
@@ -37,6 +38,7 @@ async function seedAuthorRecipes(prisma: PrismaClient, authorId: string, fanIds:
       prepTimeMinutes: AUTHOR_RECIPE_PREP_MINUTES,
       timeBucket: 'quinze_30' as const,
       servings: AUTHOR_RECIPE_SERVINGS,
+      coverImageUrl: AUTHOR_RECIPE_COVER_URL,
       difficulty: 'iniciante' as const,
       dietPreference: 'vegano' as const,
       status: 'aprovada' as const,

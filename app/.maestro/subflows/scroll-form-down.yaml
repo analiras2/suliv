@@ -1,12 +1,14 @@
 appId: ${APP_ID}
 ---
 # Scrolls the recipe form down by gesture: tapOn does not scroll, and scrollUntilVisible waits for
-# 100% visibility, which fields under the home indicator never reach.
+# 100% visibility, which fields under the home indicator never reach. Swipes start above the
+# keyboard's top edge: the form dismisses the keyboard on drag, and hideKeyboard cannot close the
+# numeric pad.
 - hideKeyboard:
     optional: true
 - repeat:
     times: 3
     commands:
       - swipe:
-          start: 50%,80%
-          end: 50%,35%
+          start: 50%,60%
+          end: 50%,20%

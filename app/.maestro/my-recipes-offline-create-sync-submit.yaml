@@ -29,22 +29,27 @@ tags: [my-recipes, offline]
 - tapOn:
     id: recipe-form-title
 - inputText: Panqueca offline
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-description
 - inputText: Uma panqueca simples, feita com o app offline.
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: ingredient-add
 - tapOn:
     id: ingredient-name-0
 - inputText: Banana madura
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: ingredient-quantity-0
 - inputText: "2"
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Amasse a banana e misture os ingredientes.
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-pick-image
 - back

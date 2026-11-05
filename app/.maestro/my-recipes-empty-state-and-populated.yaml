@@ -28,36 +28,50 @@ tags: [my-recipes, online]
 - tapOn:
     id: recipe-form-title
 - inputText: Sopa de abóbora
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-description
 - inputText: Uma sopa cremosa para dias frios.
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-prep-time
 - inputText: "30"
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-servings
 - inputText: "4"
+- runFlow: subflows/dismiss-keyboard.yaml
+- runFlow: subflows/fill-recipe-classification.yaml
 - runFlow: subflows/scroll-form-down.yaml
+- scrollUntilVisible:
+    element:
+      id: ingredient-add
+    direction: DOWN
+    visibilityPercentage: 60
 - tapOn:
     id: ingredient-add
 - tapOn:
     id: ingredient-name-0
 - inputText: Abóbora
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: ingredient-quantity-0
 - inputText: "1"
+- runFlow: subflows/dismiss-keyboard.yaml
 - runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Cozinhe a abóbora e bata no liquidificador.
+- runFlow: subflows/dismiss-keyboard.yaml
 - runFlow: subflows/scroll-form-up.yaml
 - tapOn:
     id: recipe-form-pick-image
+- runFlow: subflows/pick-first-photo.yaml
 # Assumes the test device/simulator's photo library has at least one fixture
 # image available to pick.
-- runFlow: subflows/scroll-form-down.yaml
+- runFlow: subflows/scroll-form-bottom.yaml
 - tapOn:
     id: recipe-form-submit
 - assertVisible: Suas criações

@@ -24,30 +24,38 @@ tags: [my-recipes, offline]
 - tapOn:
     id: recipe-form-title
 - inputText: Torta de limão
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-description
 - inputText: Uma torta azeda e cremosa.
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-prep-time
 - inputText: "45"
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-servings
 - inputText: "6"
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: ingredient-add
 - tapOn:
     id: ingredient-name-0
 - inputText: Limão
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: ingredient-quantity-0
 - inputText: "3"
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Misture o creme e leve à geladeira.
+- runFlow: subflows/dismiss-keyboard.yaml
 - tapOn:
     id: recipe-form-pick-image
+- runFlow: subflows/pick-first-photo.yaml
 # Assumes the test device/simulator's photo library has at least one fixture
 # image available to pick.
 - setAirplaneMode: enabled
