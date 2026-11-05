@@ -64,6 +64,14 @@ describe('recipeAuthoringService', () => {
     expect(request.body).toBe(JSON.stringify({ title: 'Novo título' }));
   });
 
+  it('update() leaves the id out of the PATCH body', async () => {
+    fetchMock.mockResolvedValue(jsonResponse({ id: 'recipe-1' }));
+
+    await recipeAuthoringService.update('recipe-1', { id: 'recipe-1', title: 'Novo título' });
+
+    expect(lastRequest(fetchMock).body).toBe(JSON.stringify({ title: 'Novo título' }));
+  });
+
   it('submit() POSTs to /recipes/:id/submit', async () => {
     fetchMock.mockResolvedValue(jsonResponse({ id: 'recipe-1' }));
 

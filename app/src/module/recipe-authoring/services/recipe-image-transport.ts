@@ -2,6 +2,9 @@ import { apiRequestJson } from '@/lib/api-client';
 import { ApiError } from '@/lib/api-error';
 import { classifyNetworkFailure } from '@/lib/network-failure';
 
+// Overridable so the local E2E run can point uploads at a stub instead of the real Cloudinary.
+const CLOUDINARY_BASE_URL = process.env.EXPO_PUBLIC_CLOUDINARY_URL ?? 'https://api.cloudinary.com';
+
 export interface UploadSignature {
   signature: string;
   timestamp: number;
@@ -29,7 +32,7 @@ export async function uploadToCloudinary(signature: UploadSignature, localUri: s
 
   let response: Response;
   try {
-    response = await fetch(`https://api.cloudinary.com/v1_1/${signature.cloudName}/image/upload`, {
+    response = await fetch(`${CLOUDINARY_BASE_URL}/v1_1/${signature.cloudName}/image/upload`, {
       method: 'POST',
       body: form,
     });

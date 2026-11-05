@@ -29,7 +29,13 @@ export interface RecipeAuthoringService {
 export const recipeAuthoringService: RecipeAuthoringService = {
   create: (payload) => apiRequestJson<RecipeApiResponse>('/recipes', { method: 'POST', body: payload }),
 
-  update: (id, payload) => apiRequestJson<RecipeApiResponse>(`/recipes/${id}`, { method: 'PATCH', body: payload }),
+  update(id, payload) {
+    // The id travels in the path; the PATCH DTO has no `id` field, so the API's whitelist
+    // validation rejects the whole request when the body carries one.
+    const body = { ...payload };
+    delete body.id;
+    return apiRequestJson<RecipeApiResponse>(`/recipes/${id}`, { method: 'PATCH', body });
+  },
 
   submit: (id) => apiRequestJson<RecipeApiResponse>(`/recipes/${id}/submit`, { method: 'POST' }),
 
