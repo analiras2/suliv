@@ -14,10 +14,28 @@
       "port": 8081
     },
     {
+      "name": "suliv-android-go",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "app", "run", "start", "--", "--go", "--android"],
+      "port": 8081
+    },
+    {
       "name": "suliv-api-local",
       "runtimeExecutable": "bash",
       "runtimeArgs": ["-c", "set -a && . api/.env.local && set +a && CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:8081} npm --prefix api run start:test"],
       "port": 3000
+    },
+    {
+      "name": "suliv-api-hosted",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd api && set -a && . ./.env && set +a && PORT=3001 npm run start"],
+      "port": 3001
+    },
+    {
+      "name": "suliv-admin-hosted",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd admin && set -a && . ../api/.env && set +a && ADMIN_API_URL=http://localhost:3001 npm run dev"],
+      "port": 3100
     }
   ]
 }
