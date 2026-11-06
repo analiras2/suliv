@@ -13,6 +13,7 @@ const mockNetInfoFetch = jest.fn<() => Promise<NetInfoState>>();
 
 let netInfoListener: NetInfoListener = () => {};
 let mockStoreDrafts: Record<string, RecipeDraft> = {};
+let mockSyncedListener: (draftId: string, syncedAt: string) => void = () => {};
 
 jest.mock('@react-native-community/netinfo', () => ({
   __esModule: true,
@@ -32,6 +33,15 @@ jest.mock('@/module/recipe-authoring/store/use-recipe-drafts-store', () => ({
       drafts: mockStoreDrafts,
       setCoverImageUrl: mockSetCoverImageUrl,
     }),
+  },
+}));
+
+jest.mock('@/module/recipe-authoring/services/drafts-sync-service', () => ({
+  draftsSyncService: {
+    onDraftSynced: (listener: (draftId: string, syncedAt: string) => void) => {
+      mockSyncedListener = listener;
+      return jest.fn();
+    },
   },
 }));
 
@@ -231,5 +241,29 @@ describe('recipeImageUploadService', () => {
     await attemptAutoUpload('draft-1', 'file://local.jpg');
 
     expect(getImageUploadState('draft-1').error).toBe(ERROR_MESSAGES.NETWORK_OFFLINE);
+  });
+
+  it('uploads a cover picked before the first sync as soon as the draft syncs', async () => {
+    const { getImageUploadState } = loadService();
+    mockStoreDrafts = { 'draft-1': buildDraft({ lastSyncedAt: '2026-07-20T00:00:00.000Z' }) };
+    mockAuthoringUpdate.mockResolvedValue({});
+    fetchMock
+      .mockResolvedValueOnce({ ok: true, json: async () => signature } as Response)
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ secure_url: 'https://cdn/img.jpg' }) } as Response);
+
+    mockSyncedListener('draft-1', '2026-07-20T00:00:01.000Z');
+    await flushMicrotasks(40);
+
+    expect(getImageUploadState('draft-1').status).toBe('success');
+    expect(mockSetCoverImageUrl).toHaveBeenCalledWith('draft-1', 'https://cdn/img.jpg');
+  });
+
+  it('ignores a synced draft that has no pending local image', () => {
+    loadService();
+    mockStoreDrafts = { 'draft-1': buildDraft({ localImageUri: null }) };
+
+    mockSyncedListener('draft-1', '2026-07-20T00:00:01.000Z');
+
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

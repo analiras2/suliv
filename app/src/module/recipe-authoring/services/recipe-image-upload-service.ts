@@ -1,6 +1,7 @@
 import NetInfo from '@react-native-community/netinfo';
 
 import { ERROR_MESSAGES, getErrorMessage } from '@/lib/error-messages';
+import { draftsSyncService } from '@/module/recipe-authoring/services/drafts-sync-service';
 import { requestSignature, uploadToCloudinary } from '@/module/recipe-authoring/services/recipe-image-transport';
 import { recipeAuthoringService, type RecipeAuthoringService } from '@/module/recipe-authoring/services/recipe-authoring-service';
 import { useRecipeDraftsStore } from '@/module/recipe-authoring/store/use-recipe-drafts-store';
@@ -131,4 +132,14 @@ NetInfo.addEventListener((state) => {
     void retryPendingCoverAttaches();
     scanAndAutoUploadPendingImages();
   }
+});
+
+// A cover picked before the draft's first sync has nothing to attach to yet, and the reconnect scan
+// above only fires on an offline -> online transition. Start the upload as soon as the text fields
+// are confirmed server-side instead, so the image is not stuck until the next reconnect.
+draftsSyncService.onDraftSynced((draftId) => {
+  const draft = useRecipeDraftsStore.getState().drafts[draftId];
+  if (!draft?.localImageUri || draft.coverImageUrl) return;
+  if (getImageUploadState(draftId).status === 'uploading') return;
+  void attemptAutoUpload(draftId, draft.localImageUri);
 });

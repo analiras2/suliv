@@ -14,6 +14,7 @@ EXPO_PUBLIC_SUPABASE_URL=http://localhost:54431 \
 EXPO_PUBLIC_SUPABASE_ANON_KEY=local \
 EXPO_PUBLIC_API_URL=http://localhost:3000 \
 EXPO_PUBLIC_CLOUDINARY_URL=http://localhost:54431 \
+EXPO_PUBLIC_E2E_SKIP_IMAGE_PICKER=true \
 xcodebuild -workspace suliv.xcworkspace -scheme suliv -configuration Release -sdk iphonesimulator \
   -destination "id=$UDID" -derivedDataPath build/e2e \
   CODE_SIGN_IDENTITY="-" CODE_SIGNING_REQUIRED=YES CODE_SIGNING_ALLOWED=YES build

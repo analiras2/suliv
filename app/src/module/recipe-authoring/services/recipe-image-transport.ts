@@ -1,3 +1,5 @@
+import { File } from 'expo-file-system';
+
 import { apiRequestJson } from '@/lib/api-client';
 import { ApiError } from '@/lib/api-error';
 import { classifyNetworkFailure } from '@/lib/network-failure';
@@ -24,7 +26,9 @@ export function requestSignature(): Promise<UploadSignature> {
  */
 export async function uploadToCloudinary(signature: UploadSignature, localUri: string): Promise<string> {
   const form = new FormData();
-  form.append('file', { uri: localUri, type: 'image/jpeg', name: 'recipe-image.jpg' } as unknown as Blob);
+  // The app's fetch (expo/fetch) rejects React Native's `{ uri, type, name }` part with
+  // "Unsupported FormDataPart implementation"; it only accepts a Blob or an expo-file-system File.
+  form.append('file', new File(localUri) as unknown as Blob);
   form.append('api_key', signature.apiKey);
   form.append('timestamp', String(signature.timestamp));
   form.append('signature', signature.signature);

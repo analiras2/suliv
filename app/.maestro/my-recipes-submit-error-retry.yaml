@@ -37,6 +37,13 @@ tags: [my-recipes, offline]
     id: recipe-form-servings
 - inputText: "6"
 - runFlow: subflows/dismiss-keyboard.yaml
+- runFlow: subflows/fill-recipe-classification.yaml
+- runFlow: subflows/scroll-form-down.yaml
+- scrollUntilVisible:
+    element:
+      id: ingredient-add
+    direction: DOWN
+    visibilityPercentage: 60
 - tapOn:
     id: ingredient-add
 - tapOn:
@@ -47,17 +54,20 @@ tags: [my-recipes, offline]
     id: ingredient-quantity-0
 - inputText: "3"
 - runFlow: subflows/dismiss-keyboard.yaml
+- runFlow: subflows/scroll-form-down.yaml
 - tapOn:
     id: step-add
 - tapOn:
     id: step-description-0
 - inputText: Misture o creme e leve à geladeira.
 - runFlow: subflows/dismiss-keyboard.yaml
+- runFlow: subflows/scroll-form-up.yaml
 - tapOn:
     id: recipe-form-pick-image
 - runFlow: subflows/pick-first-photo.yaml
 # Assumes the test device/simulator's photo library has at least one fixture
 # image available to pick.
+- runFlow: subflows/scroll-form-bottom.yaml
 - setAirplaneMode: enabled
 - tapOn:
     id: recipe-form-submit
