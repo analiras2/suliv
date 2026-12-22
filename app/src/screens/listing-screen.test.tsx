@@ -14,6 +14,8 @@ import { useListingViewModel, type ListingViewModel } from '@/module/search/view
 import { useApprovedAllergensQuery } from '@/module/onboarding/queries/use-approved-allergens-query';
 // eslint-disable-next-line import/first
 import { ListingScreen } from '@/screens/listing-screen';
+// eslint-disable-next-line import/first
+import { ApiError } from '@/lib/api-error';
 
 const mockedUseListingViewModel = jest.mocked(useListingViewModel);
 const mockedUseApprovedAllergensQuery = jest.mocked(useApprovedAllergensQuery);
@@ -41,6 +43,8 @@ function buildViewModel(overrides: Partial<ListingViewModel> = {}): ListingViewM
     setFilter: jest.fn(),
     results: [],
     isLoading: false,
+    loadError: null,
+    retry: jest.fn(),
     isEmpty: false,
     hasMore: false,
     loadMore: jest.fn(),
@@ -128,5 +132,19 @@ describe('ListingScreen', () => {
 
     expect(rendered.getByTestId('listing-loading')).toBeTruthy();
     expect(rendered.queryByTestId('state-view-search_no_results')).toBeNull();
+  });
+
+  it('shows the load error with a retry action instead of an endless spinner', async () => {
+    const retry = jest.fn();
+    mockedUseListingViewModel.mockReturnValue(
+      buildViewModel({ loadError: new ApiError('NETWORK_OFFLINE', null), retry }),
+    );
+
+    const rendered = await render(<ListingScreen origin="categoria" categoryKey="lanche" />);
+
+    expect(rendered.getByTestId('state-view-listing-load-error')).toBeTruthy();
+    expect(rendered.queryByTestId('listing-loading')).toBeNull();
+    fireEvent.press(rendered.getByTestId('state-view-primary-action'));
+    expect(retry).toHaveBeenCalledTimes(1);
   });
 });

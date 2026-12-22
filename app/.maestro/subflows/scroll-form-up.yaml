@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+# Scrolls the recipe form back to the top (cover photo and title).
+- hideKeyboard:
+    optional: true
+- repeat:
+    times: 6
+    commands:
+      - swipe:
+          start: 50%,30%
+          end: 50%,85%

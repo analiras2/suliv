@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+---
+# E2E builds skip the system photo picker (EXPO_PUBLIC_E2E_SKIP_IMAGE_PICKER), so this only does
+# something when the picker is actually on screen.
+- runFlow:
+    when:
+      visible: "Photos"
+    commands:
+      - extendedWaitUntil:
+          visible: "Photos"
+          timeout: 10000
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - tapOn:
+          point: "17%,22%"
+      # The sheet can swallow the first tap while its thumbnails are still loading.
+      - runFlow:
+          when:
+            notVisible: "Choose"
+          commands:
+            - tapOn:
+                point: "17%,22%"
+      # The crop step ("Choose Photo") follows the selection.
+      - extendedWaitUntil:
+          visible: "Choose"
+          timeout: 10000
+      - tapOn: "Choose"
+      - extendedWaitUntil:
+          visible:
+            id: recipe-form-submit
+          timeout: 10000
+          optional: true

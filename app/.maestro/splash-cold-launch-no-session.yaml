@@ -1,6 +1,9 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-002 Cold launch with no persisted session
+tags: [bootstrap, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
 - assertVisible:

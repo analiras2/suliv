@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+---
+# Picks the first category, "Iniciante" and "Vegano": the draft only syncs (and the cover image only
+# uploads) once every required field is filled. Each option is scrolled into view first.
+- hideKeyboard:
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "recipe-form-category-.+"
+    visibilityPercentage: 60
+- tapOn:
+    id: "recipe-form-category-.+"
+- scrollUntilVisible:
+    element:
+      id: recipe-form-difficulty-iniciante
+    visibilityPercentage: 60
+- tapOn:
+    id: recipe-form-difficulty-iniciante
+- scrollUntilVisible:
+    element:
+      id: recipe-form-diet-vegano
+    visibilityPercentage: 60
+- tapOn:
+    id: recipe-form-diet-vegano

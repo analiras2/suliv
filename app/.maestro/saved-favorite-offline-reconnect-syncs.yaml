@@ -1,18 +1,38 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-002 Favorite a previously-cached recipe while offline; syncs to the server on reconnect
+tags: [favorites, offline]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # Warm recipe-detail-cache by viewing the recipe once online first — the
 # offline favorite CTA needs the full RecipeDetail already cached, since there
 # is no network to fetch it while offline. Depends on setAirplaneMode (Android
 # only at time of writing), consistent with cook-offline-session-previously-cached.yaml.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
 - back
 - setAirplaneMode: enabled
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
 - tapOn:
     id: recipe-detail-favorite-button

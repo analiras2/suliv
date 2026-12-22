@@ -1,9 +1,21 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-001 Magic Link login
+tags: [auth, online, smoke]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The link is dropped if it arrives before the app's link listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible:
     id: login-email-input
 - tapOn:
@@ -13,4 +25,8 @@ name: E2E-001 Magic Link login
     id: login-magic-link-button
 - assertVisible: Confira seu e-mail para continuar.
 - openLink: suliv://login#access_token=${MAGIC_LINK_ACCESS_TOKEN}&refresh_token=${MAGIC_LINK_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Início

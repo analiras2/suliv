@@ -1,12 +1,24 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-001 Airplane-mode launch with a session but no cached profile shows retry
+tags: [bootstrap, offline]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # The session is established via a fresh magic-link token whose profile has
 # never been fetched by critical-data-service, so cache:profile-snapshot is
 # empty going into the offline relaunch below (kind: 'unavailable').
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${MAGIC_LINK_ACCESS_TOKEN}&refresh_token=${MAGIC_LINK_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Início
 - stopApp
 - setAirplaneMode: enabled

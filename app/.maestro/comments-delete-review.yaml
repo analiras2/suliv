@@ -1,26 +1,134 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-003 Delete own review, entry disappears, composer resets to create mode
+tags: [comments, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "rating-star-4"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-4
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - inputText: Vou deletar essa avaliação
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
-- assertVisible: Vou deletar essa avaliação
+- scrollUntilVisible:
+    element:
+      text: ".*Vou deletar essa avaliação.*"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: ".*Vou deletar essa avaliação.*"
+    direction: UP
+    timeout: 8000
+    optional: true
+- assertVisible: ".*Vou deletar essa avaliação.*"
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible:
     id: comment-composer-delete
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-delete"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-delete
 - assertVisible: Excluir avaliação?
-- tapOn: Excluir
+# The page also has an "Excluir" button, so tap the alert's confirm button by position.
+- tapOn:
+    point: "67%,56%"
 - assertNotVisible: Vou deletar essa avaliação
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Nenhuma avaliação ainda
+- scrollUntilVisible:
+    element:
+      text: "Publicar"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Publicar"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Publicar
 - assertNotVisible:
     id: comment-composer-delete

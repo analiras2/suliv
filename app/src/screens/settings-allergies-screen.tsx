@@ -56,7 +56,7 @@ export function SettingsAllergiesScreen() {
   return (
     <SafeAreaView edges={['top']} style={styles.safeArea}>
       <SettingsHeader onBack={router.back} title="Alergias e restrições" />
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <SearchField
           onChangeText={setSearch}

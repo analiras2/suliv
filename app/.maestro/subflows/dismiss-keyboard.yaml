@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+# hideKeyboard cannot close the numeric pad and sometimes reports success while the keyboard stays
+# up, which makes the next tap land on a key or on the previous field. The recipe form dismisses the
+# keyboard on drag, so a short drag does it reliably.
+- hideKeyboard:
+    optional: true
+- swipe:
+    start: 50%,45%
+    end: 50%,48%
+    duration: 300

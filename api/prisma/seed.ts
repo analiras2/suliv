@@ -6,6 +6,7 @@ import {
   RecipeCategory,
   TimeBucket,
 } from '@prisma/client';
+import { seedE2ePersonas } from './seed-e2e-personas';
 import { AllergenClassificationService } from '../src/allergen-classification/allergen-classification.service';
 // Single source of truth, shared with `npm run allergens:seed-catalog`.
 import {
@@ -25,7 +26,7 @@ const CATEGORIES: { key: RecipeCategory; label: string }[] = [
 // Fixed fixture consumed by the comentarios-avaliacoes Maestro suite (E2E-004):
 // a comment from another (non-logged-in) seeded author, so "denunciar comentário"
 // can be exercised against a stable, non-own comment without a second auth session.
-const SEEDED_COMMENT_ID = '00000000-0000-0000-0000-000000000002';
+const SEEDED_COMMENT_ID = '00000000-0000-4000-8000-000000000002';
 const SEEDED_COMMENT_AUTHOR_ID = 'seed-other-user';
 const SEEDED_COMMENT = {
   recipeSlug: 'omelete-de-espinafre',
@@ -1488,6 +1489,7 @@ async function main(): Promise<void> {
     await seedRecipeAllergenProjections(prisma, classifier);
     await seedComments(prisma);
     await seedEditorialBoost(prisma);
+    await seedE2ePersonas(prisma, process.env.TERMS_CURRENT_VERSION ?? '1.0.0');
   } finally {
     await prisma.$disconnect();
   }

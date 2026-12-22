@@ -1,27 +1,151 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-002 Edit an existing review, the list still shows exactly one entry with updated values
+tags: [comments, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "rating-star-3"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-3
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - inputText: Boa receita
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Boa receita"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Boa receita"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Boa receita
+- scrollUntilVisible:
+    element:
+      text: "Salvar alterações"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Salvar alterações"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Salvar alterações
+- scrollUntilVisible:
+    element:
+      id: "rating-star-5"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-5
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - eraseText
 - inputText: Excelente, refiz várias vezes
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Excelente, refiz várias vezes"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Excelente, refiz várias vezes"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Excelente, refiz várias vezes
 - assertNotVisible: Boa receita
+- scrollUntilVisible:
+    element:
+      text: "5.0 · 1"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "5.0 · 1"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: "5.0 · 1"

@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+name: E2E-001 Every bottom tab renders and is reachable
+tags: [smoke, online]
+---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
+- launchApp:
+    clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
+- openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
+- assertVisible: Início
+- tapOn: Buscar
+- assertVisible:
+    id: listing-search-input
+- tapOn: Semana
+- assertVisible: sua semana
+- tapOn: Salvos
+- assertVisible: Salvos
+- tapOn: Você
+- assertVisible:
+    id: profile-greeting
+- tapOn: Início
+- assertVisible: Início

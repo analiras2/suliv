@@ -5,6 +5,7 @@
 - `app/` — the React Native (Expo) application. All product code lives here.
 - `api/` — the backend API (NestJS), using Supabase (Postgres) as the database.
 - `admin/` — the moderation panel (Next.js, App Router), independent of `app/`'s Expo tooling.
+- `packages/error-codes/` — the API error-code catalog, shared package (its committed `dist/` is checked in CI).
 - `docs/` — project documentation.
 - `.claude/rules/` — always-applied rules for this codebase (see below).
 - `.claude/skills/` — symlinked skills available to the agent (see below).

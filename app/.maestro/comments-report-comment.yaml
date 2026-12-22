@@ -1,15 +1,67 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-004 Report another user's comment via the closed reason picker, success feedback shown
+tags: [comments, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
-- openLink: suliv://r/omelete-de-espinafre
-- assertVisible: Muito bom, fácil de fazer!
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
 - tapOn:
-    id: comment-report-button-00000000-0000-0000-0000-000000000002
+    point: "67%,55%"
+    optional: true
+- openLink: suliv://r/omelete-de-espinafre
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Muito bom, fácil de fazer!"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Muito bom, fácil de fazer!"
+    direction: UP
+    timeout: 8000
+    optional: true
+- assertVisible: Muito bom, fácil de fazer!
+- scrollUntilVisible:
+    element:
+      id: "comment-report-button-00000000-0000-4000-8000-000000000002"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-report-button-00000000-0000-4000-8000-000000000002"
+    direction: UP
+    timeout: 8000
+    optional: true
+- tapOn:
+    id: comment-report-button-00000000-0000-4000-8000-000000000002
 - assertVisible: Por que você está denunciando este comentário?
 - tapOn:
     id: report-reason-spam
 - assertVisible: Denúncia enviada. Obrigado por ajudar a manter a comunidade segura.
+- scrollUntilVisible:
+    element:
+      text: "Muito bom, fácil de fazer!"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Muito bom, fácil de fazer!"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Muito bom, fácil de fazer!

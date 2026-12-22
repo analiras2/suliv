@@ -1,4 +1,6 @@
 import type { IconName } from '@/components/atoms/icon';
+import { ApiError } from '@/lib/api-error';
+import { getErrorMessage } from '@/lib/error-messages';
 
 export type AppStateKey =
   | 'splash_offline'
@@ -18,7 +20,25 @@ export type StateCopyEntry = {
   primaryActionLabel: string;
 };
 
-export const STATE_COPY: Record<AppStateKey, StateCopyEntry> = {
+const LOAD_ERROR_TITLES: Partial<Record<string, string>> = {
+  NETWORK_OFFLINE: 'Sem conexão com a internet',
+  REQUEST_TIMEOUT: 'A conexão está lenta',
+};
+const LOAD_ERROR_DEFAULT_TITLE = 'Não foi possível carregar';
+const LOAD_ERROR_ACTION_LABEL = 'Tentar novamente';
+
+/** Copy for a list or screen whose data failed to load, derived from the failure. */
+export function getLoadErrorCopy(error: unknown): StateCopyEntry {
+  const code = error instanceof ApiError ? error.code : null;
+  return {
+    illustrationIcon: 'warning',
+    title: (code && LOAD_ERROR_TITLES[code]) || LOAD_ERROR_DEFAULT_TITLE,
+    description: getErrorMessage(error),
+    primaryActionLabel: LOAD_ERROR_ACTION_LABEL,
+  };
+}
+
+export const STATE_COPY:Record<AppStateKey, StateCopyEntry> = {
   splash_offline: {
     illustrationIcon: 'warning',
     title: 'Sem conexão com a internet',

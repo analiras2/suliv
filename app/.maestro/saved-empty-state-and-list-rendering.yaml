@@ -1,9 +1,21 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-004 Empty favorites list shows the explore CTA; favoriting a recipe makes it appear with no loading spinner
+tags: [favorites, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - tapOn: Salvos
 - assertVisible:
     id: state-view-favorites_empty
@@ -12,9 +24,13 @@ name: E2E-004 Empty favorites list shows the explore CTA; favoriting a recipe ma
 - assertVisible:
     id: selected-for-you-card-0
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
 - tapOn:
     id: recipe-detail-favorite-button
-- back
+- tapOn: Voltar
 - tapOn: Salvos
 - assertVisible: Panqueca de banana vegana

@@ -1,15 +1,28 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-001 Open a seeded recipe, real header data, comments placeholder, servings stepper updates instantly
+tags: [recipe, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - tapOn: Buscar
 - assertVisible:
     id: listing-search-input
 - tapOn:
     id: listing-search-input
 - inputText: banana vegana
+- hideKeyboard
 - assertVisible:
     id: listing-result-card-0
 - tapOn:
@@ -20,14 +33,22 @@ name: E2E-001 Open a seeded recipe, real header data, comments placeholder, serv
 # The diet is now a vegan-only mark next to the title instead of a pill in the hero.
 - assertVisible:
     id: recipe-detail-vegan-badge
-- assertVisible: 2 porções
+- assertVisible:
+    id: servings-stepper-value
+    text: "2"
+- assertVisible: ".*2 unidades.*"
+- assertVisible: ".*1 pitada.*"
+- tapOn:
+    id: servings-stepper-increase
+- tapOn:
+    id: servings-stepper-increase
+- assertVisible: ".*4 unidades.*"
+- assertNotVisible: ".*2 unidades.*"
+- assertVisible: ".*1 pitada.*"
+# The comments placeholder sits below the ingredients, so check it last.
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: DOWN
+    timeout: 20000
 - assertVisible: Nenhuma avaliação ainda
-- assertVisible: 2 unidades
-- assertVisible: 1 pitada
-- tapOn:
-    id: servings-stepper-increase
-- tapOn:
-    id: servings-stepper-increase
-- assertVisible: 4 unidades
-- assertNotVisible: 2 unidades
-- assertVisible: 1 pitada

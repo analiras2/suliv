@@ -4,6 +4,7 @@ import {
   API_TEST_BASE_URL,
   apiErrorResponse,
   BEARER_HEADER,
+  emptyResponse,
   installFetchMock,
   jsonResponse,
   lastRequest,
@@ -53,6 +54,12 @@ describe('commentsService', () => {
     await expect(commentsService.getOwn('recipe-1')).resolves.toBeNull();
 
     expect(lastRequest(fetchMock).url).toBe(`${API_TEST_BASE_URL}/recipes/recipe-1/comments/me`);
+  });
+
+  it('treats an empty response body as no own review', async () => {
+    fetchMock.mockResolvedValue(emptyResponse());
+
+    await expect(commentsService.getOwn('recipe-1')).resolves.toBeNull();
   });
 
   it('POSTs the snake_case body when upserting', async () => {

@@ -1,17 +1,43 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-003 Navigating away mid-session records guided_cook_abandoned
+tags: [cook, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # guided_cook_abandoned is fired on unmount while cooking; it is verified via a
 # test-only event log or seeded analytics table check, not a user-visible assertion.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
+- scrollUntilVisible:
+    element:
+      text: "Começar a cozinhar"
+    direction: DOWN
+    timeout: 20000
 - tapOn: Começar a cozinhar
 - assertVisible: Amasse as bananas até formar um purê.
 - tapOn:
     id: cook-advance-button
 - assertVisible: Misture a aveia, o leite vegetal, o fermento e a canela ao purê.
-- back
-- assertVisible: Panqueca de banana vegana
+# The cook screen is a modal and iOS has no hardware back: drag the sheet down to dismiss it.
+- swipe:
+    start: 50%,10%
+    end: 50%,92%
+- extendedWaitUntil:
+    visible: MODO DE PREPARO
+    timeout: 10000

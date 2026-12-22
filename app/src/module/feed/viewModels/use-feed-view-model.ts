@@ -12,6 +12,7 @@ export type VerTudoOrigin = 'categoria' | 'top_semana';
 
 export interface FeedViewModel {
   isLoading: boolean;
+  loadError: Error | null;
   catalogEmpty: boolean;
   selectedForYou: RecipeSummary[];
   categorySections: CategorySection[];
@@ -59,6 +60,7 @@ export function useFeedViewModel(analytics: AnalyticsClient = analyticsClient): 
 
   return {
     isLoading: feedQuery.isLoading,
+    loadError: feedQuery.isError && !feedQuery.data ? feedQuery.error : null,
     catalogEmpty: feedQuery.data?.catalogEmpty ?? false,
     selectedForYou: feedQuery.data?.selectedForYou ?? [],
     categorySections: feedQuery.data?.categories ?? [],

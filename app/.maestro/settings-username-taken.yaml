@@ -1,11 +1,23 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: mensageria E2E-005 A username owned by another user shows the Portuguese USERNAME_TAKEN copy and keeps the previous one
+tags: [settings, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 # Needs a seeded user that already owns the username `existing_user`, and the PERSISTED_* user
 # must not be that user nor within the 30-day username change window.
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Início
 - tapOn: Você
 - tapOn:

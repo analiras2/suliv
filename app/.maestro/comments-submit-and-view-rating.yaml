@@ -1,18 +1,100 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-001 Submit a rating with comment, see it in the list, header average updates
+tags: [comments, online]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
+# The token link is dropped if it arrives before the auth listener subscribes.
+- extendedWaitUntil:
+    visible:
+      id: login-email-input
+    timeout: 30000
 - openLink: suliv://login#access_token=${PERSISTED_ACCESS_TOKEN}&refresh_token=${PERSISTED_REFRESH_TOKEN}
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - openLink: suliv://r/panqueca-de-banana-vegana
+# iOS asks "Open in suliv?" for custom-scheme links; the alert is outside the app hierarchy.
+- tapOn:
+    point: "67%,55%"
+    optional: true
 - assertVisible: Panqueca de banana vegana
-- assertVisible: Sem avaliações
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Nenhuma avaliação ainda"
+    direction: UP
+    timeout: 8000
+    optional: true
+- assertVisible: Nenhuma avaliação ainda
+- scrollUntilVisible:
+    element:
+      id: "rating-star-4"
+    direction: DOWN
+    timeout: 20000
 - tapOn:
     id: rating-star-4
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-text"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-text
 - inputText: Adorei essa receita!
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      id: "comment-composer-submit"
+    direction: UP
+    timeout: 8000
+    optional: true
 - tapOn:
     id: comment-composer-submit
+- scrollUntilVisible:
+    element:
+      text: "Adorei essa receita!"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "Adorei essa receita!"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: Adorei essa receita!
+- scrollUntilVisible:
+    element:
+      text: "4.0 · 1"
+    direction: DOWN
+    timeout: 8000
+    optional: true
+- scrollUntilVisible:
+    element:
+      text: "4.0 · 1"
+    direction: UP
+    timeout: 8000
+    optional: true
 - assertVisible: "4.0 · 1"

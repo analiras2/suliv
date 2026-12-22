@@ -28,7 +28,12 @@ export const commentsService: CommentsService = {
     return apiRequestJson<PaginatedComments>(`/recipes/${recipeId}/comments${query}`, { auth: 'optional' });
   },
 
-  getOwn: (recipeId) => apiRequestJson<CommentRatingDto | null>(`/recipes/${recipeId}/comments/me`),
+  async getOwn(recipeId) {
+    const response = await apiRequest(`/recipes/${recipeId}/comments/me`);
+    // The API answers 200 with an empty body when the user has no review yet.
+    const body = await response.text();
+    return body ? (JSON.parse(body) as CommentRatingDto) : null;
+  },
 
   upsert: (recipeId, input) =>
     apiRequestJson<CommentRatingDto>(`/recipes/${recipeId}/comments`, {

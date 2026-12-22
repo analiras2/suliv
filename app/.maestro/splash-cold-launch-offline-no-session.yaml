@@ -1,6 +1,9 @@
-appId: host.exp.Exponent
+appId: ${APP_ID}
 name: E2E-004 Airplane-mode launch with no session
+tags: [bootstrap, offline]
 ---
+# iOS clearState keeps the Keychain, where the session lives; start every flow signed out.
+- clearKeychain
 - launchApp:
     clearState: true
 - setAirplaneMode: enabled

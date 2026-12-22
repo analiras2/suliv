@@ -2,6 +2,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { useRouter, type Href } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 
+import { getE2eCoverImageUri, shouldSkipImagePicker } from '@/lib/e2e-cover-image';
 import {
   useRecipeFormViewModel,
   type RecipeFormExisting,
@@ -30,6 +31,10 @@ export function useRecipeFormScreenViewModel(existing?: RecipeFormExisting): Rec
   const form = useRecipeFormViewModel(existing);
 
   const pickCoverImageFromLibrary = useCallback(async () => {
+    if (shouldSkipImagePicker) {
+      form.setCoverImage(getE2eCoverImageUri());
+      return;
+    }
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
     if (!permission.granted) return;
     const result = await ImagePicker.launchImageLibraryAsync(IMAGE_PICKER_OPTIONS);

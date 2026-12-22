@@ -55,30 +55,30 @@ compozy reviews fix <slug> --ide codex
 
 ### Features já executadas e que precisam passar por review
 
-| Ordem | Feature | Slug Compozy | Status inicial |
+| Ordem | Feature | Slug Compozy | Status |
 | --- | --- | --- | --- |
-| 1 | Autenticação e Gestão de Conta | `autenticacao-gestao-conta` | `Executado, review pendente` |
-| 2 | Splash, Bootstrap e Modo Offline | `splash-bootstrap-modo-offline` | `Executado, review pendente` |
-| 3 | Onboarding Obrigatório | `onboarding-obrigatorio` | `Executado, review pendente` |
-| 4 | Feed e Descoberta Personalizada | `feed-descoberta-personalizada` | `Executado, review pendente` |
-| 5 | Motor de Ranking, Popularidade e Recomendação | `motor-ranking-popularidade-recomendacao` | `Executado, review pendente` |
-| 6 | Busca, Filtros e Listagem "Ver Tudo" | `busca-filtros-ver-tudo` | `Executado, review pendente` |
-| 7 | Detalhe da Receita e Recálculo de Porções | `detalhe-receita-recalculo-porcoes` | `Executado, review pendente` |
-| 8 | Preparo Guiado (Guided Cooking) | `preparo-guiado` | `Executado, review pendente` |
-| 9 | Favoritos | `favoritos` | `Executado, review pendente` |
-| 10 | Perfil e Configurações | `perfil-configuracoes` | `Executado, review pendente` |
-| 11 | Criação e Envio de Receitas (Minhas Receitas) | `criacao-envio-receitas` | `Executado, review pendente` |
+| 1 | Autenticação e Gestão de Conta | `autenticacao-gestao-conta` | `Validado` |
+| 2 | Splash, Bootstrap e Modo Offline | `splash-bootstrap-modo-offline` | `Validado` |
+| 3 | Onboarding Obrigatório | `onboarding-obrigatorio` | `Validado` |
+| 4 | Feed e Descoberta Personalizada | `feed-descoberta-personalizada` | `Validado` |
+| 5 | Motor de Ranking, Popularidade e Recomendação | `motor-ranking-popularidade-recomendacao` | `Validado` |
+| 6 | Busca, Filtros e Listagem "Ver Tudo" | `busca-filtros-ver-tudo` | `Validado` |
+| 7 | Detalhe da Receita e Recálculo de Porções | `detalhe-receita-recalculo-porcoes` | `Validado` |
+| 8 | Preparo Guiado (Guided Cooking) | `preparo-guiado` | `Validado` |
+| 9 | Favoritos | `favoritos` | `Validado` |
+| 10 | Perfil e Configurações | `perfil-configuracoes` | `Validado` |
+| 11 | Criação e Envio de Receitas (Minhas Receitas) | `criacao-envio-receitas` | `Validado` |
 
 ### Próximas features mencionadas pela usuária
 
-| Ordem | Feature | Slug Compozy | Status inicial |
+| Ordem | Feature | Slug Compozy | Status |
 | --- | --- | --- | --- |
-| 12 | Painel Administrativo e Moderação de Conteúdo | `painel-administrativo-moderacao` | `Aguardando execução` |
-| 13 | Comentários e Avaliações | `comentarios-avaliacoes` | `Aguardando execução` |
+| 12 | Painel Administrativo e Moderação de Conteúdo | `painel-administrativo-moderacao` | `Review concluído, com issues` |
+| 13 | Comentários e Avaliações | `comentarios-avaliacoes` | `Validado` |
 
 ### Fora da rodada atual ou sem confirmação nesta conversa
 
-| Feature | Slug Compozy | Status inicial |
+| Feature | Slug Compozy | Status |
 | --- | --- | --- |
 | Notificações | `notificacoes` | `Fora da rodada atual` |
 | Sincronização Offline | `sincronizacao-offline` | `Fora da rodada atual` |
@@ -107,16 +107,11 @@ Para evitar revisar coisas dependentes antes da base, a rodada deve seguir nesta
 
 ## Próximo passo imediato
 
-Feature atual da rodada:
+A rodada de review terminou em 05/08/2026 (atualizado em 22/12/2026):
 
-- `painel-administrativo-moderacao`
-
-Passos imediatos:
-
-1. Corrigir os issues em `.compozy/tasks/painel-administrativo-moderacao/reviews-002/`
-2. Rodar `compozy tasks validate --name painel-administrativo-moderacao`
-3. Reexecutar lint/testes focados de `api/` e `admin/`
-4. Validar E2E do painel com API viva antes de avançar para `comentarios-avaliacoes`
+- 12 features validadas; `painel-administrativo-moderacao` teve todas as issues resolvidas ou invalidadas, com integração e E2E pendentes na época da rodada.
+- As features fora da rodada (tabela acima) não passaram por este review.
+- O status de implementação de cada feature está em [06-features-catalog.md](./06-features-catalog.md).
 
 ## Registro da rodada
 

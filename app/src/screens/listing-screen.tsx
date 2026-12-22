@@ -9,7 +9,7 @@ import { SearchField } from '@/components/molecules/search-field';
 import { SettingsHeader } from '@/components/molecules/settings-header';
 import { StateView } from '@/components/molecules/state-view';
 import { fontFamilies, layout, semanticColors, spacing, typography } from '@/design-system/tokens';
-import { STATE_COPY } from '@/lib/state-copy';
+import { getLoadErrorCopy, STATE_COPY } from '@/lib/state-copy';
 import { useApprovedAllergensQuery } from '@/module/onboarding/queries/use-approved-allergens-query';
 import type { RecipeCategoryKey } from '@/module/recipes/types';
 import type { ListingOrigin } from '@/module/search/types';
@@ -27,9 +27,24 @@ export type ListingScreenProps = {
   onBack?: () => void;
 };
 
-function getEmptyState(isLoading: boolean, isEmpty: boolean, clearFilters: ListingViewModel['clearFilters']) {
+function getEmptyState(listing: Pick<ListingViewModel, 'isLoading' | 'isEmpty' | 'loadError' | 'retry' | 'clearFilters'>) {
+  const { isLoading, isEmpty, loadError, retry, clearFilters } = listing;
   if (isLoading) {
     return <ActivityIndicator style={styles.loading} color={semanticColors.brand} testID="listing-loading" />;
+  }
+  if (loadError) {
+    const copy = getLoadErrorCopy(loadError);
+    return (
+      <View style={styles.emptyState}>
+        <StateView
+          illustrationIcon={copy.illustrationIcon}
+          title={copy.title}
+          description={copy.description}
+          primaryAction={{ label: copy.primaryActionLabel, onPress: retry }}
+          testID="state-view-listing-load-error"
+        />
+      </View>
+    );
   }
   if (isEmpty) {
     const copy = STATE_COPY.search_no_results;
@@ -80,7 +95,7 @@ export function ListingScreen({ origin, categoryKey, onBack }: ListingScreenProp
     </View>
   );
 
-  const empty = getEmptyState(listing.isLoading, listing.isEmpty, listing.clearFilters);
+  const empty = getEmptyState(listing);
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top']}>
