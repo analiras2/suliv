@@ -12,6 +12,7 @@ interface QueuedAction {
 
 const mockEnqueue = jest.fn<(action: QueuedAction) => void>();
 const mockFlush = jest.fn<(send: (action: QueuedAction) => Promise<void>) => Promise<void>>();
+const mockFlushTypes = jest.fn<(actionTypes: string[]) => void>();
 const mockAddEventListener = jest.fn<(listener: NetInfoListener) => () => void>();
 const mockGetSession = jest.fn<() => Promise<{ access_token: string } | null>>();
 const mockTrack = jest.fn();
@@ -21,7 +22,10 @@ let netInfoListener: NetInfoListener = () => {};
 jest.mock('@/lib/sync-queue', () => ({
   syncQueue: {
     enqueue: (action: QueuedAction) => mockEnqueue(action),
-    flush: (send: (action: QueuedAction) => Promise<void>) => mockFlush(send),
+    flush: (actionTypes: string[], send: (action: QueuedAction) => Promise<void>) => {
+      mockFlushTypes(actionTypes);
+      return mockFlush(send);
+    },
   },
 }));
 
@@ -91,6 +95,7 @@ describe('favoritesSyncService', () => {
 
     await favoritesSyncService.flush();
 
+    expect(mockFlushTypes).toHaveBeenLastCalledWith(['favorite_add', 'favorite_remove']);
     expect(mockFlush).toHaveBeenCalledTimes(1);
     const [send] = mockFlush.mock.calls[mockFlush.mock.calls.length - 1] as [(action: QueuedAction) => Promise<void>];
 

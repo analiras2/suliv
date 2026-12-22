@@ -82,7 +82,7 @@ async function sendAnalyticsBatch(action: QueuedAction): Promise<void> {
 }
 
 async function flush(): Promise<void> {
-  await syncQueue.flush(sendAnalyticsBatch);
+  await syncQueue.flush(['analytics_batch'], sendAnalyticsBatch);
 }
 
 let unsubscribeReconnect: (() => void) | null = null;

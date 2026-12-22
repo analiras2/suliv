@@ -25,14 +25,12 @@ Baseado nas tarefas em `.compozy/tasks/` e em leitura do código. "Implementada"
 | 13 | Comentários e avaliações | Implementada | |
 | 14 | Catálogo de termos alergênicos | Implementada | |
 | 15 | Notificações | Não implementada | A API só grava log; faltam rotas de device token, envio e registro no app |
-| 16 | Sincronização offline | Parcial | Há fila para favoritos, rascunhos e analytics; faltam filtro por tipo de ação e `useSyncStatus()` |
+| 16 | Sincronização offline | Parcial | Fila filtrada por tipo de ação; faltam `useSyncStatus()` e o flow E2E combinado |
 | 17 | Estados de erro e empty states | Implementada | |
 | 18 | Analytics | Parcial | `POST /events` existe e o preparo guiado envia; falta o `track()` compartilhado e parte dos testes da API |
 | 19 | Infraestrutura | Parcial | Perfis EAS sem verificação por build; textos ainda não migrados para i18n |
 
 A aba Semana (`plan`) usa dados estáticos.
-
-**Risco conhecido (visto no código, não reproduzido):** a fila offline é compartilhada e cada serviço envia todos os itens para o próprio endpoint. Um evento de analytics enviado a `/sync` é ignorado com resposta de sucesso e se perde.
 
 ---
 

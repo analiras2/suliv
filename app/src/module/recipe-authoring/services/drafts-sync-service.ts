@@ -81,7 +81,7 @@ async function sendSyncAction(action: QueuedAction): Promise<void> {
 }
 
 async function flush(): Promise<void> {
-  await syncQueue.flush(sendSyncAction);
+  await syncQueue.flush(['draft_upsert'], sendSyncAction);
 }
 
 // Mirrors favorites-sync-service.ts's precedent: a plain module needing a
