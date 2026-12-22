@@ -14,6 +14,7 @@ interface QueuedAction {
 
 const mockEnqueue = jest.fn<(action: QueuedAction) => void>();
 const mockFlush = jest.fn<(send: (action: QueuedAction) => Promise<void>) => Promise<void>>();
+const mockFlushTypes = jest.fn<(actionTypes: string[]) => void>();
 const mockAddEventListener = jest.fn<(listener: NetInfoListener) => () => void>();
 const mockGetSession = jest.fn<() => Promise<{ access_token: string } | null>>();
 
@@ -22,7 +23,10 @@ let netInfoListener: NetInfoListener = () => {};
 jest.mock('@/lib/sync-queue', () => ({
   syncQueue: {
     enqueue: (action: QueuedAction) => mockEnqueue(action),
-    flush: (send: (action: QueuedAction) => Promise<void>) => mockFlush(send),
+    flush: (actionTypes: string[], send: (action: QueuedAction) => Promise<void>) => {
+      mockFlushTypes(actionTypes);
+      return mockFlush(send);
+    },
   },
 }));
 
@@ -110,6 +114,7 @@ describe('draftsSyncService', () => {
 
     draftsSyncService.enqueueUpsert(buildDraft(), '2026-07-23T10:00:00.000Z');
 
+    expect(mockFlushTypes).toHaveBeenLastCalledWith(['draft_upsert']);
     expect(mockFlush).toHaveBeenCalled();
   });
 

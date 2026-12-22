@@ -52,7 +52,7 @@ async function sendSyncAction(action: QueuedAction): Promise<void> {
 }
 
 async function flush(): Promise<void> {
-  await syncQueue.flush(sendSyncAction);
+  await syncQueue.flush(['favorite_add', 'favorite_remove'], sendSyncAction);
 }
 
 // NetInfo delivers the current connectivity to the listener immediately on

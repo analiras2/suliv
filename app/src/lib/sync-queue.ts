@@ -17,7 +17,9 @@ export interface QueuedAction {
 
 export interface SyncQueue {
   enqueue(action: QueuedAction): void;
-  flush(send: (action: QueuedAction) => Promise<void>): Promise<void>;
+  // The queue is shared by features with different endpoints, so every caller must name
+  // the action types it knows how to send.
+  flush(actionTypes: SyncActionType[], send: (action: QueuedAction) => Promise<void>): Promise<void>;
 }
 
 function readQueue(): QueuedAction[] {
@@ -28,6 +30,27 @@ function writeQueue(queue: QueuedAction[]): void {
   offlineCache.set(SYNC_QUEUE_CACHE_KEY, queue);
 }
 
+// Re-reads the queue around every send, so actions enqueued meanwhile are never overwritten.
+async function drain(
+  actionTypes: SyncActionType[],
+  send: (action: QueuedAction) => Promise<void>,
+): Promise<void> {
+  const findNext = () => readQueue().find((action) => actionTypes.includes(action.actionType));
+
+  for (let next = findNext(); next; next = findNext()) {
+    try {
+      await send(next);
+    } catch {
+      return;
+    }
+    const sentKey = next.idempotencyKey;
+    writeQueue(readQueue().filter((action) => action.idempotencyKey !== sentKey));
+  }
+}
+
+// Flushes run one at a time: overlapping ones would send the same action twice.
+let lastFlush: Promise<void> = Promise.resolve();
+
 export const syncQueue: SyncQueue = {
   enqueue(action: QueuedAction): void {
     const queue = readQueue();
@@ -35,17 +58,9 @@ export const syncQueue: SyncQueue = {
     writeQueue(queue);
   },
 
-  async flush(send: (action: QueuedAction) => Promise<void>): Promise<void> {
-    const queue = readQueue();
-
-    while (queue.length > 0) {
-      try {
-        await send(queue[0]);
-      } catch {
-        return;
-      }
-      queue.shift();
-      writeQueue(queue);
-    }
+  flush(actionTypes, send): Promise<void> {
+    const currentFlush = lastFlush.then(() => drain(actionTypes, send));
+    lastFlush = currentFlush.catch(() => undefined);
+    return currentFlush;
   },
 };

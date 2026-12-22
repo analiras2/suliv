@@ -12,6 +12,7 @@ interface QueuedAction {
 
 const mockEnqueue = jest.fn<(action: QueuedAction) => void>();
 const mockFlush = jest.fn<(send: (action: QueuedAction) => Promise<void>) => Promise<void>>();
+const mockFlushTypes = jest.fn<(actionTypes: string[]) => void>();
 const mockAddEventListener = jest.fn<(listener: NetInfoListener) => () => void>();
 const mockUnsubscribe = jest.fn();
 const mockGetSession = jest.fn<() => Promise<{ access_token: string } | null>>();
@@ -19,7 +20,10 @@ const mockGetSession = jest.fn<() => Promise<{ access_token: string } | null>>()
 jest.mock('@/lib/sync-queue', () => ({
   syncQueue: {
     enqueue: (action: QueuedAction) => mockEnqueue(action),
-    flush: (send: (action: QueuedAction) => Promise<void>) => mockFlush(send),
+    flush: (actionTypes: string[], send: (action: QueuedAction) => Promise<void>) => {
+      mockFlushTypes(actionTypes);
+      return mockFlush(send);
+    },
   },
 }));
 
@@ -82,6 +86,7 @@ describe('guidedCookingAnalyticsService', () => {
   it('flushes immediately when track is called while connected', () => {
     guidedCookingAnalyticsService.track({ type: 'guided_cook_started', recipeId: 'recipe-1' }, true);
 
+    expect(mockFlushTypes).toHaveBeenLastCalledWith(['analytics_batch']);
     expect(mockFlush).toHaveBeenCalledTimes(1);
     expect(mockAddEventListener).not.toHaveBeenCalled();
   });
