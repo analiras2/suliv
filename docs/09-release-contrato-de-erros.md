@@ -24,7 +24,7 @@ dispositivo ou ambiente real durante o desenvolvimento.
 
 - [ ] CI verde em `main` (jobs `api`, `app` e `error-codes`). O job do admin não existe na CI: rode `cd admin && npm test && npm run lint && npx next build` localmente.
 - [ ] `packages/error-codes/dist` está em sincronia com o fonte (a CI confere). Não altere o catálogo sem reconstruir o pacote.
-- [ ] Migrations do banco hospedado revisadas. Aplique com `prisma migrate deploy`; **nunca** `prisma migrate dev` no banco hospedado (ver `README.md` do monorepo). Inclui as migrations do import de receitas, por exemplo `canonical_name` do ingrediente.
+- [ ] Migrations do banco hospedado revisadas. Aplique com `prisma migrate deploy`; **nunca** `prisma migrate dev` no banco hospedado. Inclui as migrations do import de receitas, por exemplo `canonical_name` do ingrediente.
 - [ ] Seed do catálogo de alérgenos aplicado, se o ambiente ainda não o tiver.
 - [ ] Variáveis de ambiente conferidas para o ambiente de destino (API, admin e app). O `ADMIN_JWT_SECRET` da API e do admin precisa ser o mesmo.
 
@@ -51,6 +51,6 @@ dispositivo ou ambiente real durante o desenvolvimento.
 ## 5. Lacunas conhecidas e rollback
 
 - O `DraftIngredientDto.name` só valida `@IsString()`; o nome vazio de ingrediente não retorna `isNotEmpty`. Mudar isso altera o comportamento de rascunhos com linha em branco e fica para um ajuste separado.
-- A API valida o JWT só por assinatura, emissor e expiração (`SupabaseJwtStrategy`) e não consulta o Supabase nem o banco. Uma conta apagada ou banida mantém acesso à API até o token expirar (cerca de 1 hora). Por isso não existe fluxo Maestro de sessão revogada; o 401 central é coberto por `UT-034` e `UT-035`. Exigir revogação imediata é uma decisão de produto e de segurança, fora deste ajuste.
+- Desde o PR #13, a API rejeita com `401` o token de um usuário cujo `status` no banco não é `active` (`AccountStatusService`, com cache de 30 s, invalidado na exclusão da conta). Uma revogação feita só no Supabase (por exemplo, encerrar a sessão) ainda não é consultada: o token vale até expirar. Não há flow Maestro de sessão revogada; o 401 central é coberto por `UT-034` e `UT-035`.
 - O E2E de "favorito offline" só cobre receitas sem detalhe em cache; receitas em cache seguem favoritando em silêncio (decisão de produto, mantém o local-first).
 - **Rollback:** a mudança de contrato é no corpo de erro, sem alteração de status HTTP nem de schema. Voltar API e admin para a versão anterior restaura o comportamento antigo; o app novo, com a API antiga, mostra mensagens genéricas até a API voltar a enviar `code`. As migrations do import de receitas são aditivas; não desfaça sem avaliação.

@@ -19,6 +19,15 @@ Os tokens de `SIGN_OUT` e `DELETE` são consumidos pelos flows; rode `npm run e2
 - `clearState` não limpa o Keychain, onde mora a sessão: todo flow começa com `clearKeychain`.
 - O iOS pergunta "Open in suliv?" a cada link: toque opcional em `67%,55%` após cada `openLink` (alerta fora da hierarquia do app; coordenada válida para iPhone 15 Pro).
 - O link com token é descartado se chegar antes do listener de auth: antes dele, o flow espera `login-email-input`.
+- A galeria do sistema não é controlável pelo Maestro: `build-ios.sh` embute `EXPO_PUBLIC_E2E_SKIP_IMAGE_PICKER=true`, o app usa uma imagem gerada no cache (`src/lib/e2e-cover-image.ts`) e o subflow `pick-first-photo` só age se a galeria aparecer.
+- O upload de imagem vai para o stub local (`EXPO_PUBLIC_CLOUDINARY_URL=http://localhost:54431`), não para o Cloudinary.
+
+## Último estado conhecido (novembro de 2026)
+
+- Passaram no iOS: `my-recipes-submit-blocked-without-image`, `my-recipes-empty-state-and-populated` e `my-recipes-edit-approved-reenters-moderation`.
+- Falhavam na última execução, sem diagnóstico: `oauth-return` (teclado preso, "Início" não aparece) e `onboarding-happy-path` (para na etapa de alergias).
+- Não rodados: perfis `offline`, `slow`, `destructive` e `empty-catalog`. A suíte completa ainda não fechou verde.
+- `my-recipes-submit-error-retry` e `my-recipes-offline-create-sync-submit` usam modo avião e precisam de Android.
 
 ## Perfis de execução
 
@@ -54,7 +63,7 @@ Resultados JUnit em `app/e2e-results/<perfil>.xml`.
 ## Lacunas conhecidas (não cobertas por flow)
 
 - **Aba Semana (`plan`)**: apenas smoke de renderização; a tela usa dados estáticos do view model, sem regras a testar ainda.
-- **Revogação de sessão (401)**: sem flow porque a API só valida assinatura/expiração; coberta por testes unitários (UT-034/035).
+- **Revogação de sessão (401)**: sem flow; coberta por testes unitários (UT-034/035). Desde o PR #13 a API também rejeita contas não ativas, o que permite criar um flow para conta apagada.
 - **Verificações de backend** (eventos de analytics, `sync_operations`, reflexo de favoritos após reconexão): fora do YAML do Maestro, exigem checagem separada no banco de teste.
 - **Painel admin ↔ app** (aprovar receita e vê-la no feed): sem flow cruzado; sugerido como próximo passo.
 - **iOS offline**: `setAirplaneMode` não existe no iOS; esses flows só rodam em Android.

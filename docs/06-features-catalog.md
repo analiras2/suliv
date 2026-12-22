@@ -2,7 +2,37 @@
 
 > Derivado de [02-prd.md](./02-prd.md). Cada feature agrupa um conjunto coeso de telas/regras de negócio do PRD, servindo de base para quebra em tasks. Não inclui nada listado como "fora do escopo" (PRD seção 21).
 
-**Total: 18 features** (17 de produto + 1 de infraestrutura transversal).
+**Total: 19 features** (18 de produto + 1 de infraestrutura transversal).
+
+## Status de implementação (22/12/2026)
+
+Baseado nas tarefas em `.compozy/tasks/` e em leitura do código. "Implementada" não significa validada em aparelho: o checklist no fim deste documento ainda não foi executado.
+
+| # | Feature | Status | O que falta |
+|---|---|---|---|
+| 1 | Autenticação e conta | Implementada | |
+| 2 | Splash e modo offline | Implementada | |
+| 3 | Onboarding | Implementada | |
+| 4 | Feed e descoberta | Implementada | |
+| 5 | Ranking e recomendação | Implementada | |
+| 6 | Busca, filtros e "Ver tudo" | Implementada | |
+| 7 | Detalhe e porções | Implementada | |
+| 8 | Preparo guiado | Implementada | |
+| 9 | Favoritos | Implementada | |
+| 10 | Perfil e configurações | Implementada | |
+| 11 | Minhas receitas | Implementada | |
+| 12 | Painel admin e moderação | Implementada | |
+| 13 | Comentários e avaliações | Implementada | |
+| 14 | Catálogo de termos alergênicos | Implementada | |
+| 15 | Notificações | Não implementada | A API só grava log; faltam rotas de device token, envio e registro no app |
+| 16 | Sincronização offline | Parcial | Há fila para favoritos, rascunhos e analytics; faltam filtro por tipo de ação e `useSyncStatus()` |
+| 17 | Estados de erro e empty states | Implementada | |
+| 18 | Analytics | Parcial | `POST /events` existe e o preparo guiado envia; falta o `track()` compartilhado e parte dos testes da API |
+| 19 | Infraestrutura | Parcial | Perfis EAS sem verificação por build; textos ainda não migrados para i18n |
+
+A aba Semana (`plan`) usa dados estáticos.
+
+**Risco conhecido (visto no código, não reproduzido):** a fila offline é compartilhada e cada serviço envia todos os itens para o próprio endpoint. Um evento de analytics enviado a `/sync` é ignorado com resposta de sucesso e se perde.
 
 ---
 
